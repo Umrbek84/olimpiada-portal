@@ -493,7 +493,8 @@ function umReturnToPortal(e) {
     font-family: 'Lexend', system-ui, -apple-system, sans-serif !important;
   }
 
-  *, *::before, *::after {
+  /* ikonkalar (fa-*) shriftiga tegilmaydi */
+  :where(:not([class*="fa-"])), :where(:not([class*="fa-"]))::before, :where(:not([class*="fa-"]))::after {
     font-family: 'Lexend', system-ui, -apple-system, sans-serif;
   }
 
@@ -1008,5 +1009,13 @@ function umReturnToPortal(e) {
     }
 
 </style>
+<script>
+/* mobil menyu tugmasi */
+(function(){var b=document.getElementById('mobileNavToggle'),m=document.getElementById('mobileNavDrawer'),i=document.getElementById('toggleIcon');
+if(!b||!m)return;
+function set(o){m.classList.toggle('open',o);i.className='fa-solid '+(o?'fa-xmark':'fa-bars');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menyuni yopiş':'Menyuni oçiş')}
+b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});})();
+</script>
 </body>
 </html>
