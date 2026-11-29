@@ -210,7 +210,10 @@ window.TAQDIR_POSTS=[
 ];
 window.TAQDIR_PHOTOS=[{"src": "taqdirlash/photos/m/m01.jpg", "cap": "Diplom topşiriş lahzasi"}, {"src": "taqdirlash/photos/m/m06.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m07.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m08.jpg", "cap": "Diplom topşiriş lahzasi"}, {"src": "taqdirlash/photos/m/m11.jpg", "cap": "Diplom topşiriş lahzasi"}, {"src": "taqdirlash/photos/m/m13.jpg", "cap": "Diplom topşiriş lahzasi"}, {"src": "taqdirlash/photos/m/m14.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m16.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m18.jpg", "cap": "Diplom topşiriş lahzasi"}, {"src": "taqdirlash/photos/m/m19.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m20.jpg", "cap": "Diplom topşiriş lahzasi"}, {"src": "taqdirlash/photos/m/m21.jpg", "cap": "Marosim iştirokçilari"}, {"src": "taqdirlash/photos/m/m22.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m24.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m25.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m26.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m29.jpg", "cap": "Marosim iştirokçilari"}, {"src": "taqdirlash/photos/m/m30.jpg", "cap": "Marosim yetakçisi"}, {"src": "taqdirlash/photos/m/m32.jpg", "cap": "Diplom topşiriş lahzasi"}, {"src": "taqdirlash/photos/m/m35.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m37.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m38.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m40.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}, {"src": "taqdirlash/photos/m/m41.jpg", "cap": "Ğolib va ustozi bilan xotira surati"}];
 </script>
-<script src="taqdirlash/data.js" onerror="void 0"></script>
+<script src="https://umamatov.uz/taqdirlash/data.js" onerror="void 0"></script>
+<script>/* Suratlar asosiy saytda (umamatov.uz/taqdirlash/) turadi */
+(function(){var B='https://umamatov.uz/';function u(p){return p&&p.indexOf('taqdirlash/')===0?B+p:p}
+(window.TAQDIR_PHOTOS||[]).forEach(function(x){x.src=u(x.src)});(window.TAQDIR_POSTS||[]).forEach(function(x){x.photo=u(x.photo)})})();</script>
 <script>
 (function(){
 var POSTS=window.TAQDIR_POSTS||[],PH=window.TAQDIR_PHOTOS||[],G=window.TAQDIR_GOLIBLAR||{};
@@ -244,7 +247,7 @@ function render(){
   var t=q.value.trim().toLowerCase(),f=fan.value;
   var L=(G[place]||[]).filter(function(x){return(!f||x.fan===f)&&(!t||(x.name+' '+x.school+' '+x.teacher+' '+x.fan).toLowerCase().indexOf(t)>-1)});
   cnt.textContent='Körsatilmoqda: '+Math.min(shown,L.length)+' / '+L.length;
-  var PD='taqdirlash/photos/';function ini(s){var a=String(s).split(' ');return ((a[0]||'')[0]||'')+((a[1]||'')[0]||'')}
+  var PD='https://umamatov.uz/taqdirlash/photos/';function ini(s){var a=String(s).split(' ');return ((a[0]||'')[0]||'')+((a[1]||'')[0]||'')}
 function av(f,n,c){return f?'<img loading="lazy" src="'+PD+e(f)+'" alt="'+e(n)+'">':'<div class="ini">'+e(ini(n))+'</div>'}
   wins.innerHTML=L.slice(0,shown).map(function(x){return '<div class="w"><div class="av">'+av(x.ps,x.name)+'<div class="no p'+place+'">'+place+'</div></div><div style="min-width:0"><b>'+e(x.name)+'</b><div class="m"><span>'+e(x.fan)+'</span>'+e(x.sinf)+'-sinf · '+e(x.school)+' · '+e(x.ball)+' ball</div><div class="t tp">'+av(x.pt,x.teacher)+'<span><i class="fa-solid fa-chalkboard-user"></i>'+e(x.teacher)+'</span></div></div></div>'}).join('')||'<div class="empty">Heç narsa topilmadi.</div>';
   more.style.display=L.length>shown?'block':'none';
@@ -356,5 +359,9 @@ function umReturnToPortal(e) {
 }
 </script>
 
+<script>/* #goliblar havolasi: suratlar yuklangach ham şu bölimda qoladi */
+(function(){if(location.hash!=='#goliblar')return;var stop=false;['touchstart','wheel','mousedown','keydown'].forEach(function(e){addEventListener(e,function(){stop=true},{passive:true,once:true})});
+function go(){var g=document.getElementById('goliblar');if(g&&!stop)g.scrollIntoView({behavior:'instant',block:'start'})}
+addEventListener('load',function(){[0,300,900,1800,3000].forEach(function(t){setTimeout(go,t)})})})();</script>
 </body>
 </html>
