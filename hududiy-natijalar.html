@@ -773,6 +773,100 @@ table.tt{min-width:640px}.rs.tt td small{color:var(--mut);font-size:.82rem}.bar{
  table.rs tbody tr.qq td[data-l="Sana"] small{flex:0 0 100% !important;white-space:normal !important;display:block !important;box-sizing:border-box !important;padding:3px 8px !important;line-height:1.3 !important}
 }
 </style>
+<style id="hn-v2">
+/* Reyting röyxati */
+.rl{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.rl-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.88rem}
+.rl-bar button,.more-btn{border:1px solid #cbd5e1;background:#fff;color:var(--navy);font-weight:700;border-radius:999px;padding:8px 16px;font-size:.88rem;cursor:pointer}
+.rl-it{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px -14px rgba(15,23,42,.5);overflow:hidden}
+.rl-it.q{background:#fff8e1;border:2px solid var(--gold)}
+.rl-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 16px}
+.rl-top[role=button]{cursor:pointer;grid-template-columns:40px minmax(0,1fr) auto 18px}
+.rl-top[role=button]:hover{background:rgba(15,42,92,.03)}
+.rl-rk{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#eef2f8;color:var(--navy);font-weight:800;font-size:1rem}
+.rl-rk.r1{background:linear-gradient(135deg,#f0c94a,#b8860b);color:#fff}.rl-rk.r2{background:linear-gradient(135deg,#b9c2d0,#76819a);color:#fff}.rl-rk.r3{background:linear-gradient(135deg,#d99356,#9c5a1e);color:#fff}
+.rl-nm{min-width:0}.rl-nm b{display:block;font-size:1.08rem;line-height:1.3}.rl-nm b i{color:#e08a00;font-size:.85em}.rl-nm small{display:block;color:var(--mut);font-size:.8rem}
+.rl-val{text-align:right}.rl-val b{display:block;font-size:1.45rem;line-height:1.15;color:var(--navy);white-space:nowrap}.rl-val small{display:block;color:var(--mut);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.rl-ch{color:#94a3b8;transition:transform .2s}.rl-it.open .rl-ch{transform:rotate(180deg)}
+.rl-subs{display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:0 16px 14px}
+.rl-it.open .rl-subs{display:grid}
+.rl-s{background:#f8fafc;border:1px solid #e8edf5;border-radius:12px;padding:7px}
+.rl-s>span{display:block;font-size:.76rem;font-weight:700;color:#475569;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-s>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.rl-s em{font-style:normal;border-radius:8px;text-align:center;padding:3px 0;color:#1e293b;line-height:1.15}
+.rl-s em small{display:block;font-size:.6rem;font-weight:600;color:#475569}.rl-s em b{font-size:1.05rem}
+.rl-avg .rl-top{grid-template-columns:40px minmax(150px,260px) minmax(0,1fr) 110px}
+.rl-gr{height:16px;background:#e5eaf3;border-radius:99px;overflow:hidden}.rl-gr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#16a34a)}
+.rl-med .rl-top{grid-template-columns:40px minmax(0,1fr) auto 110px}
+.rl-md{display:flex;gap:8px}.rl-md span{display:inline-block;min-width:64px;text-align:center;border-radius:999px;padding:5px 10px;font-size:1rem;white-space:nowrap}
+.rl-md .a{background:#fdf0c4}.rl-md .b{background:#e9edf3}.rl-md .c{background:#f8e0cb}
+/* Grafik */
+.ch{margin-top:14px;padding:14px 16px}
+.ch select{width:100%;max-width:360px;font-size:1rem;font-weight:700;color:var(--navy);padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;margin-bottom:10px}
+.ch-r{display:grid;grid-template-columns:28px 190px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:6px 8px;border-radius:10px}
+.ch-p{font-weight:800;color:var(--mut);text-align:center}.ch-n{font-weight:700;font-size:.95rem;line-height:1.25}
+.ch-g{height:18px;background:#eef2f8;border-radius:6px;overflow:hidden}.ch-g i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#3b6fd4,#0f2a5c)}
+.ch-r>b{text-align:right;color:var(--navy)}
+.ch-r.q{background:#fff3d1}.ch-r.q .ch-g i{background:linear-gradient(90deg,#fbbf24,#ea580c)}
+.ch-r.av{color:#166534}.ch-r.av .ch-g i{background:repeating-linear-gradient(45deg,#22c55e,#22c55e 6px,#4ade80 6px,#4ade80 12px)}.ch-r.av>b,.ch-r.av .ch-p{color:#166534}
+.mx2{margin-top:14px;padding:0;overflow:hidden}.mx2 summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--navy)}.mx2 p{padding:0 16px 10px;color:var(--mut);font-size:.86rem}
+.mx2-s{overflow:auto;-webkit-overflow-scrolling:touch}.mx2 table{border-collapse:separate;border-spacing:0;font-size:.86rem;width:100%}
+.mx2 th,.mx2 td{padding:8px 10px;border-bottom:1px solid #edf1f7;white-space:nowrap;text-align:center}
+.mx2 thead th{background:var(--navy);color:#fff;font-size:.74rem;line-height:1.3}
+.mx2 tr>th:first-child{position:sticky;left:0;z-index:1;text-align:left;box-shadow:2px 0 6px -3px rgba(15,23,42,.25)}
+.mx2 tbody th{background:#fff}.mx2 tr.q th,.mx2 tr.q td:not([style]){background:#fff3d1}.mx2 td small{color:#475569}
+/* Öquvçilar va maktablar */
+.ou{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.ou-c{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ou:not(.all) .ou-c.more{display:none}
+.ou-t{display:flex;align-items:center;gap:8px}.ou-no{background:var(--navy);color:#fff;border-radius:7px;padding:2px 8px;font-size:.75rem;font-weight:800}
+.ou-fan{font-size:.76rem;font-weight:800;text-transform:uppercase;color:#b45309}
+.ou-t .ou-bl,.ou-t .np{margin-left:auto}.ou-bl{font-size:.8rem;color:var(--mut);white-space:nowrap}.ou-bl b{font-size:1.35rem;color:var(--navy)}
+.ou-nm{font-weight:800;line-height:1.3}.ou-m{font-size:.85rem;color:var(--mut)}
+.ou-gr .bar{height:9px}.ou-gr small{color:var(--mut);font-size:.78rem}
+.ou-st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ou-st span{background:#f8fafc;border-radius:8px;padding:5px 4px;text-align:center}.ou-st small{display:block;font-size:.66rem;color:var(--mut);line-height:1.25}
+.more-btn{display:block;margin:14px auto 0}
+.mk{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.mk-c{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:0}
+.mk-b{flex:1;min-width:0}.mk-h{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}.mk-h strong{color:var(--navy)}.mk .bar{height:9px}.mk small{color:var(--mut);font-size:.78rem}
+/* Qatnaşmagan öquvçi qatori */
+.rs td.npc{text-align:center}
+
+/* Telefon */
+@media(max-width:700px){
+ .top-in{gap:8px}
+ .top nav{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto;width:100%;scrollbar-width:none;padding:2px 0}.top nav a{white-space:nowrap;flex:none;font-size:.82rem}
+ .hero{padding:20px 14px 60px}.hero h1{font-size:1.65rem}.hero p{font-size:.92rem}.kick{font-size:.68rem;margin-bottom:8px}
+ .stats{gap:8px;margin-top:-44px}.st{padding:10px 12px;border-radius:14px}.st small{font-size:.62rem;letter-spacing:.05em}.st b{font-size:1.5rem}.st:nth-child(4) b{font-size:1.05rem !important;line-height:1.35 !important;display:block;margin-top:4px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:16px;gap:4px}
+ .tabs button{padding:10px 6px;font-size:.86rem;line-height:1.25}
+ .hd{margin-top:20px}.hd h2{font-size:1.25rem}.hd p{font-size:.88rem}
+ .tth{margin-top:18px;gap:10px}.tth>i{font-size:1.6rem}.tth h2{font-size:1.2rem !important}.tth p{font-size:.86rem}
+ .ttg{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px}
+ .ttc{padding:10px 8px;border-radius:14px;display:flex;flex-direction:column;align-items:center;text-align:center}
+ .ttc>i{display:none}.ttc small{font-size:.56rem;letter-spacing:.02em;min-height:2.8em;line-height:1.4}.ttc b{font-size:1.25rem}.ttc span{font-size:.64rem;line-height:1.35;flex:1}.ttc em{font-size:.72rem;padding:2px 8px;margin-top:6px}
+ .tti{flex-direction:column;gap:6px}.tti span{font-size:.86rem;padding:8px 12px}
+ .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:16px}
+ .seg button{padding:8px 2px;font-size:.76rem;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:3px}
+ .rl{gap:8px}
+ .rl-top,.rl-top[role=button]{gap:8px;padding:10px}
+ .rl-top{grid-template-columns:34px minmax(0,1fr) auto}.rl-top[role=button]{grid-template-columns:34px minmax(0,1fr) auto 14px}
+ .rl-rk{width:32px;height:32px;font-size:.9rem}.rl-nm b{font-size:.95rem}.rl-nm small{font-size:.72rem}.rl-val b{font-size:1.2rem}.rl-val small{font-size:.58rem}
+ .rl-subs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 10px 10px}
+ .rl-avg .rl-top{grid-template-columns:34px minmax(0,1fr) auto}.rl-avg .rl-rk{grid-row:1/3;grid-column:1}.rl-avg .rl-nm{grid-row:1;grid-column:2}.rl-avg .rl-val{grid-row:1;grid-column:3}.rl-avg .rl-val small{display:none}.rl-avg .rl-gr{grid-row:2;grid-column:2/4;height:10px}
+ .rl-med .rl-top{grid-template-columns:34px minmax(0,1fr) auto}.rl-med .rl-rk{grid-row:1/3;grid-column:1}.rl-med .rl-nm{grid-row:1;grid-column:2}.rl-med .rl-val{grid-row:1;grid-column:3}.rl-med .rl-md{grid-row:2;grid-column:2/4;gap:6px}.rl-md span{flex:1;min-width:0;font-size:.9rem;padding:3px 4px}
+ .ch{padding:10px}.ch select{max-width:100%}
+ .ch-r{grid-template-columns:24px minmax(0,1fr) auto;gap:3px 8px;padding:6px}.ch-p{grid-row:1/3}.ch-n{grid-column:2;grid-row:1;font-size:.86rem}.ch-r>b{grid-column:3;grid-row:1;font-size:.9rem}.ch-g{grid-column:2/4;grid-row:2;height:10px}
+ .ou,.mk{grid-template-columns:minmax(0,1fr)}
+ footer{padding:0 16px 56px}
+}
+@media(max-width:768px){
+ table.rs tbody tr.qq td.j.npc::after{content:none !important}
+ table.rs tbody tr.qq td.j.npc{background:transparent !important;border:0 !important;box-shadow:none !important}
+ #um-portal-back{width:46px;height:46px;padding:0 !important;justify-content:center;font-size:0 !important;gap:0;border-radius:50% !important;bottom:14px;left:12px}
+ #um-portal-back svg{width:21px;height:21px}
+}
+</style>
 </head><body>
 <header class="top"><div class="top-in">
   <a class="brand" href="https://umamatov.uz/"><b>Umrbek Mamatov</b><span>Boş mutaxassis · Taʼlim portali</span></a>
@@ -796,7 +890,7 @@ table.tt{min-width:640px}.rs.tt td small{color:var(--mut);font-size:.82rem}.bar{
 (function(){
 var FANS=['Matematika','Fizika','Kimyo','Biologiya','Informatika','Tarix','Geografiya','Ona tili','Rus tili','Ingliz tili','Huquq','Nemis tili','Fransuz tili','Özbek tili'];
 var MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
-var D=null,R=[],S={v:'fs',fan:null,sinf:null,q:'',only:false,m:'pos',d:'',qm:'',qf:'',qs:''};
+var D=null,R=[],S={v:'fs',fan:null,sinf:null,q:'',only:false,m:'pos',d:'',qm:'',qf:'',qs:'',open:{},allOpen:null,allStud:false,lab:'',mx:false};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function f1(x){if(x==null)return '—';var s=(Math.round(x*10)/10).toString().replace('.',',');return s}
@@ -1013,7 +1107,7 @@ function qqView(){
 
  h+='<div class="card tw"><table class="rs"><thead><tr><th class="dk" style="min-width:45px;text-align:center;font-weight:700;color:#ffffff !important;background:var(--navy);">T/r</th><th>Fan · sinf</th><th>F.I.Sh.</th><th>Maktab</th><th>Ballar</th><th class="n" style="min-width:85px;text-align:center;font-weight:700;color:#ffffff !important; background:var(--navy);">Tumanda</th><th class="n">Reyting</th><th class="n">Jami ball</th><th>Sana</th></tr></thead><tbody>';
 
- q.forEach(function(o,ix){var r=o.r,b=o.b,np=!!r[6];h+='<tr class="q qq"><td class="dk" style="font-weight:700;color:var(--navy)">'+(ix+1)+'</td><td class="rk fs" style="width:auto;white-space:nowrap">'+esc(b.fan)+' · '+b.sinf+'</td><td class="nm">'+esc(r[1])+'</td><td class="m">'+esc(sch(r))+'</td>'+(np?'<td class="sub" style="display:none"></td><td class="n sub" style="display:none"></td><td class="n sub" style="display:none"></td><td class="j n">'+stb(r)+'</td>':'<td class="sub" data-l="Ballar">'+esc(brk(b,r))+'</td><td class="n sub" data-l="Tumanda" style="min-width:85px;text-align:center;"><b>'+o.tr+'</b> / '+o.tn+'</td><td class="n sub" data-l="Reyting">'+r.rk+' / '+b.n+'</td><td class="j n">'+f1(r[5])+'</td>')+'<td data-l="Sana" style="white-space:nowrap;font-weight:600;color:var(--navy)">'+sd(b.sana)+(b.sana===t?' <span class="nw">Bugun</span>':'')+(b.holat?'<br><small style="color:#64748b">'+esc(b.holat)+'</small>':'')+'</td></tr>'});
+ q.forEach(function(o,ix){var r=o.r,b=o.b,np=!!r[6];h+='<tr class="q qq"><td class="dk" style="font-weight:700;color:var(--navy)">'+(ix+1)+'</td><td class="rk fs" style="width:auto;white-space:nowrap">'+esc(b.fan)+' · '+b.sinf+'</td><td class="nm">'+esc(r[1])+'</td><td class="m">'+esc(sch(r))+'</td>'+(np?'<td class="j n npc" colspan="4">'+stb(r)+'</td>':'<td class="sub" data-l="Ballar">'+esc(brk(b,r))+'</td><td class="n sub" data-l="Tumanda" style="min-width:85px;text-align:center;"><b>'+o.tr+'</b> / '+o.tn+'</td><td class="n sub" data-l="Reyting">'+r.rk+' / '+b.n+'</td><td class="j n">'+f1(r[5])+'</td>')+'<td data-l="Sana" style="white-space:nowrap;font-weight:600;color:var(--navy)">'+sd(b.sana)+(b.sana===t?' <span class="nw">Bugun</span>':'')+(b.holat?'<br><small style="color:#64748b">'+esc(b.holat)+'</small>':'')+'</td></tr>'});
  return h+'</tbody></table></div>';
 }
 function pc(x){return f1(x)+'%'}
@@ -1045,55 +1139,88 @@ function qcards(arr){
  if(best)h+='<div class="tti"><span class="ok"><i class="fa-solid fa-arrow-trend-up"></i> Eng kuçli natija: <b>'+esc(best.b.fan)+' '+best.b.sinf+'-sinf</b> — tumanlar orasida '+best.pos+'-örin</span><span class="bad"><i class="fa-solid fa-arrow-trend-down"></i> Eʼtibor kerak: <b>'+esc(worst.b.fan)+' '+worst.b.sinf+'-sinf</b> — '+worst.pos+'-örin</span></div>';
  return h}
 function medal(i){return i<3?'<span class="med m'+(i+1)+'">'+(i+1)+'</span>':(i+1)}
+function ttPart(t){return t.part+' qatnaşçi'+(t.total>t.part?' (jami '+t.total+')':'')}
+function ttOpen(t){if(S.open[t.name]!=null)return S.open[t.name];if(S.allOpen!=null)return S.allOpen;return t.q||window.matchMedia('(min-width:900px)').matches}
+function ttSubs(t){
+ var by={},names=[];
+ t.fr.slice().sort(function(a,b){return a.b.fan.localeCompare(b.b.fan)||a.b.sinf-b.b.sinf}).forEach(function(x){if(!by[x.b.fan]){by[x.b.fan]=[];names.push(x.b.fan)}by[x.b.fan].push(x)});
+ return names.map(function(f){return '<div class="rl-s"><span><i class="fa-solid '+(FIC[f]||'fa-book-open')+'"></i> '+esc(f)+'</span><div>'+by[f].map(function(x){return '<em title="'+esc(f+' '+x.b.sinf+'-sinf: '+x.pos+'-örin / '+x.of)+'" style="background:'+cc((x.pos-1)/Math.max(x.of-1,1))+'"><small>'+x.b.sinf+'-sinf</small><b>'+x.pos+'</b></em>'}).join('')+'</div></div>'}).join('')}
 function ttTable(arr,mode){
- var L,head,cell;
- function pTd(t){
-   if(t.total>t.part){
-     return '<td class="n" style="white-space:nowrap" title="Sinovda amalda qatnaşgan: '+t.part+' nafar, jami röyxatda: '+t.total+' nafar (qatnaşmagan: '+(t.total-t.part)+')"><b>'+t.part+'</b> <small style="color:#64748b;font-weight:600;font-size:0.82rem;">(jami '+t.total+')</small></td>';
-   }
-   return '<td class="n">'+t.part+'</td>';
- }
- if(mode==='med'){L=rankBy(arr,function(t){return [-t.med[0],-t.med[1],-t.med[2]].map(function(v){return ('000'+(v+100)).slice(-3)}).join('')});
-  head='<th>Tuman (şahar)</th><th class="n">🥇</th><th class="n">🥈</th><th class="n">🥉</th><th class="n">Jami sovrin</th><th class="n" title="Sinovda amalda qatnaşganlar (va qavs içida jami röyxatdagi o‘quvçilar)">Qatnaşçi (jami)</th>';
-  cell=function(t){return '<td class="n">'+t.med[0]+'</td><td class="n">'+t.med[1]+'</td><td class="n">'+t.med[2]+'</td><td class="n j">'+t.tm+'</td>'+pTd(t)}}
- else if(mode==='avg'){L=rankBy(arr,function(t){return -Math.round(t.mpct*1000)});
-  head='<th>Tuman (şahar)</th><th class="n">Örtaça ball (yetakçiga nisbatan)</th><th>Körsatkiç</th><th class="n" title="Sinovda amalda qatnaşganlar (va qavs içida jami röyxatdagi o‘quvçilar)">Qatnaşçi (jami)</th>';
-  cell=function(t){return '<td class="n j">'+pc(t.mpct)+'</td><td><div class="bar"><i style="width:'+Math.min(100,t.mpct)+'%"></i></div></td>'+pTd(t)}}
- else{L=rankBy(arr,function(t){return Math.round(t.mpos*1000)});
-  head='<th>Tuman (şahar)</th><th class="n">Örtaça örin</th><th>Fanlar böyiça örinlar</th><th class="n" title="Sinovda amalda qatnaşganlar (va qavs içida jami röyxatdagi o‘quvçilar)">Qatnaşçi (jami)</th>';
-  cell=function(t){var fr=t.fr.slice().sort(function(a,b){return a.b.fan.localeCompare(b.b.fan)||a.b.sinf-b.b.sinf});return '<td class="n j">'+f1(t.mpos)+'</td><td>'+fr.map(function(x){return '<span class="chp" title="'+esc(x.b.fan+' '+x.b.sinf+'-sinf')+'" style="background:'+cc((x.pos-1)/Math.max(x.of-1,1))+'">'+esc(x.b.fan.slice(0,3))+x.b.sinf+': '+x.pos+'</span>'}).join('')+'</td>'+pTd(t)}}
- var h='<div class="card tw"><table class="rs tt"><thead><tr><th>Örin</th>'+head+'</tr></thead><tbody>';
- L.forEach(function(o,i){var t=o.t;h+='<tr class="'+(t.q?'q':'')+'"><td class="rk">'+(o.rk<=3?'<span class="med m'+o.rk+'">'+o.rk+'</span>':o.rk)+'</td><td class="nm">'+esc(t.name)+(t.q?'<span class="badge"><i class="fa-solid fa-star"></i> Qöşköpir</span>':'')+'</td>'+cell(t)+'</tr>'});
- return h+'</tbody></table></div>'}
+ var L;
+ if(mode==='med')L=rankBy(arr,function(t){return [-t.med[0],-t.med[1],-t.med[2]].map(function(v){return ('000'+(v+100)).slice(-3)}).join('')});
+ else if(mode==='avg')L=rankBy(arr,function(t){return -Math.round(t.mpct*1000)});
+ else L=rankBy(arr,function(t){return Math.round(t.mpos*1000)});
+ var h='<div class="rl rl-'+mode+'">';
+ if(mode==='pos')h+='<div class="rl-bar"><span><i class="fa-solid fa-circle-info"></i> Katakçadagi raqam — tumanning şu fan va sinfdagi örni</span><button type="button" id="rlall"></button></div>';
+ L.forEach(function(o){var t=o.t,op=mode==='pos'&&ttOpen(t);
+  var val=mode==='med'?'<b>'+t.tm+'</b><small>jami sovrin</small>':mode==='avg'?'<b>'+pc(t.mpct)+'</b><small>örtaça ball</small>':'<b>'+f1(t.mpos)+'</b><small>örtaça örin</small>';
+  h+='<div class="rl-it'+(t.q?' q':'')+(op?' open':'')+'" data-t="'+esc(t.name)+'"><div class="rl-top"'+(mode==='pos'?' role="button" tabindex="0" aria-expanded="'+op+'"':'')+'>'+
+   '<span class="rl-rk'+(o.rk<=3?' r'+o.rk:'')+'">'+o.rk+'</span>'+
+   '<div class="rl-nm"><b>'+esc(t.name)+(t.q?' <i class="fa-solid fa-star"></i>':'')+'</b><small>'+ttPart(t)+'</small></div>'+
+   (mode==='med'?'<div class="rl-md"><span class="a">🥇 <b>'+t.med[0]+'</b></span><span class="b">🥈 <b>'+t.med[1]+'</b></span><span class="c">🥉 <b>'+t.med[2]+'</b></span></div>':'')+
+   (mode==='avg'?'<div class="rl-gr"><i style="width:'+Math.min(100,t.mpct)+'%"></i></div>':'')+
+   '<div class="rl-val">'+val+'</div>'+
+   (mode==='pos'?'<i class="fa-solid fa-chevron-down rl-ch"></i>':'')+
+   '</div>'+(mode==='pos'?'<div class="rl-subs">'+ttSubs(t)+'</div>':'')+'</div>'});
+ return h+'</div>'}
 function ttStud(arr){
  var q=arr.filter(function(t){return t.q})[0];if(!q)return '';
  var rows=[],SC={};
  R.forEach(function(b){if(!b.n)return;var avg=b.part.reduce(function(a,r){return a+r[5]},0)/b.n,top=b.part[0][5];
   b.part.forEach(function(r){if(!isQ(r))return;var below=b.part.filter(function(x){return x[5]<r[5]}).length,pct=below/b.n*100;
-   rows.push({b:b,r:r,pct:pct,d:r[5]-avg,lead:top?r[5]/top*100:0});var s=SC[sch_(r)]||(SC[sch_(r)]={n:0,p:0,best:999,names:[]});s.n++;s.p+=pct;s.best=Math.min(s.best,r.rk);s.names.push(r[1])});
+   rows.push({b:b,r:r,pct:pct,d:r[5]-avg,lead:top?r[5]/top*100:0});var s=SC[sch2(r)]||(SC[sch2(r)]={n:0,p:0,best:999});s.n++;s.p+=pct;s.best=Math.min(s.best,r.rk)});
   b.np.forEach(function(r){if(isQ(r))rows.push({b:b,r:r,np:true})})});
- function sch_(r){return sch2(r)}
  rows.sort(function(a,b){return (!!a.np)-(!!b.np)||(b.pct||0)-(a.pct||0)});
- var h='<div class="hd"><div><h2><i class="fa-solid fa-user-graduate"></i> Qöşköpir öquvçilari: özingizni solistiring</h2><p>Har bir öquvçi qatnaşçilarning qançasidan yuqori ekanini, viloyat örtaçasi va yetakçi natija bilan farqini körishi mümkin.</p></div></div><div class="card tw"><table class="rs tt"><thead><tr><th>T/r</th><th>Fan · sinf</th><th>F.I.Sh.</th><th>Maktab</th><th class="n">Ball</th><th class="n">Örin</th><th>Qatnaşçilarning yuqori qismi</th><th class="n">Viloyat örtaçasidan</th><th class="n">Yetakçiga nisbatan</th></tr></thead><tbody>';
- rows.forEach(function(o,idx){var r=o.r,b=o.b,num=idx+1;
-  if(o.np){h+='<tr class="q"><td class="rk">'+num+'</td><td class="nm">'+esc(b.fan)+' · '+b.sinf+'</td><td class="nm">'+esc(r[1])+'</td><td class="m">'+esc(sch(r))+'</td><td colspan="5" class="n">'+stb(r)+'</td></tr>';return}
-  h+='<tr class="q"><td class="rk">'+num+'</td><td class="nm">'+esc(b.fan)+' · '+b.sinf+'</td><td class="nm">'+esc(r[1])+'</td><td class="m">'+esc(sch(r))+'</td><td class="n j">'+f1(r[5])+'</td><td class="n">'+(r.rk<=3?'<span class="med m'+r.rk+'">'+r.rk+'</span>':r.rk+' / '+b.n)+'</td><td><div class="bar"><i style="width:'+o.pct+'%"></i></div><small>'+f1(o.pct)+'% öquvçidan yuqori</small></td><td class="n">'+sgn(o.d)+'</td><td class="n">'+pc(o.lead)+'</td></tr>'});
- h+='</tbody></table></div>';
- var sk=Object.keys(SC).filter(function(k){return SC[k].n}).sort(function(a,b){return SC[b].p/SC[b].n-SC[a].p/SC[a].n});
- h+='<div class="hd"><div><h2><i class="fa-solid fa-school"></i> Maktablar: qatnaşgan öquvçilar natijasi</h2><p>Direktorlar va fan öqituvçilari uçun: maktab öquvçilarining örtaça «yuqori qism» körsatkiçi.</p></div></div><div class="card tw"><table class="rs tt"><thead><tr><th>Örin</th><th>Maktab</th><th class="n">Natijali öquvçilar</th><th class="n">Eng yaxşi örin</th><th>Örtaça körsatkiç</th></tr></thead><tbody>';
- sk.forEach(function(k,i){var s=SC[k],p=s.p/s.n;h+='<tr><td class="rk">'+(i+1)+'</td><td class="nm">'+esc(k)+'</td><td class="n">'+s.n+'</td><td class="n">'+s.best+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div><small>'+f1(p)+'%</small></td></tr>'});
- return h+'</tbody></table></div>'}
+ var LIM=12;
+ var h='<div class="hd"><div><h2><i class="fa-solid fa-user-graduate"></i> Qöşköpir öquvçilari: özingizni soliştiring</h2><p>Har bir öquvçi qatnaşçilarning qançasidan yuqori ekanini, viloyat örtaçasi va yetakçi natija bilan farqini körişi mumkin.</p></div></div><div class="ou'+(S.allStud?' all':'')+'" id="ou">';
+ rows.forEach(function(o,ix){var r=o.r,b=o.b;
+  h+='<div class="ou-c'+(ix>=LIM?' more':'')+'"><div class="ou-t"><span class="ou-no">'+(ix+1)+'</span><span class="ou-fan">'+esc(b.fan)+' · '+b.sinf+'-sinf</span>'+(o.np?stb(r):'<span class="ou-bl"><b>'+f1(r[5])+'</b> ball</span>')+'</div>'+
+   '<div class="ou-nm">'+esc(r[1])+'</div><div class="ou-m"><i class="fa-solid fa-school"></i> '+esc(sch(r))+'</div>';
+  if(!o.np)h+='<div class="ou-gr"><div class="bar"><i style="width:'+o.pct+'%"></i></div><small>'+f1(o.pct)+'% öquvçidan yuqori</small></div>'+
+   '<div class="ou-st"><span><small>Viloyatda örni</small><b>'+r.rk+' / '+b.n+'</b></span><span><small>Örtaçadan farqi</small>'+sgn(o.d)+'</span><span><small>Yetakçiga nisbatan</small><b>'+pc(o.lead)+'</b></span></div>';
+  h+='</div>'});
+ h+='</div>';
+ if(rows.length>LIM)h+='<button type="button" class="more-btn" id="oumore" data-n="'+rows.length+'"></button>';
+ var sk=Object.keys(SC).sort(function(a,b){return SC[b].p/SC[b].n-SC[a].p/SC[a].n});
+ h+='<div class="hd"><div><h2><i class="fa-solid fa-school"></i> Maktablar: qatnaşgan öquvçilar natijasi</h2><p>Direktorlar va fan öqituvçilari uçun: maktab öquvçilarining örtaça «yuqori qism» körsatkiçi.</p></div></div><div class="mk">';
+ sk.forEach(function(k,i){var s=SC[k],p=s.p/s.n;h+='<div class="mk-c"><span class="rl-rk'+(i<3?' r'+(i+1):'')+'">'+(i+1)+'</span><div class="mk-b"><div class="mk-h"><b>'+esc(k)+'</b><strong>'+f1(p)+'%</strong></div><div class="bar"><i style="width:'+p+'%"></i></div><small>Natijali öquvçilar: '+s.n+' · eng yaxşi örin: '+s.best+'</small></div></div>'});
+ return h+'</div>'}
 function sch2(r){return /^\d+$/.test(r[3])?r[3]+'-maktab':r[3]}
+function ttLabs(){return R.filter(function(b){return b.n}).sort(function(a,b){var A=FANS.indexOf(a.fan),B=FANS.indexOf(b.fan);return A-B||a.sinf-b.sinf})}
+function ttChart(arr){
+ var labs=ttLabs();if(!labs.length)return '';
+ var b=labs.filter(function(x){return x.fan+'|'+x.sinf===S.lab})[0]||labs[0];
+ var L=[];arr.forEach(function(t){var x=t.fr.filter(function(y){return y.b===b})[0];if(x)L.push({t:t,x:x})});
+ L.sort(function(a,c){return a.x.pos-c.x.pos});
+ var all=b.part.reduce(function(a,r){return a+r[5]},0)/b.n,max=Math.max.apply(null,L.map(function(o){return o.x.avg}).concat([all]))||1;
+ var h='',done=false;
+ function avgRow(){done=true;return '<div class="ch-r av"><span class="ch-p">—</span><span class="ch-n">Viloyat örtaçasi</span><div class="ch-g"><i style="width:'+(all/max*100)+'%"></i></div><b>'+f1(all)+'</b></div>'}
+ L.forEach(function(o){if(!done&&o.x.avg<all)h+=avgRow();
+  h+='<div class="ch-r'+(o.t.q?' q':'')+'"><span class="ch-p">'+o.x.pos+'</span><span class="ch-n">'+esc(o.t.name)+'</span><div class="ch-g"><i style="width:'+(o.x.avg/max*100)+'%"></i></div><b>'+f1(o.x.avg)+'</b></div>'});
+ if(!done)h+=avgRow();
+ return h}
 function ttMatrix(arr){
- var labs=[];R.forEach(function(b){if(b.n)labs.push(b)});
- var qq=arr.filter(function(t){return t.q})[0];if(!qq)return '';
- var h='<div class="hd"><div><h2><i class="fa-solid fa-table-cells-large"></i> Fanlar böyiça: Qöşköpir va boşqa tumanlar</h2><p>Örtaça ball va tumanlar orasidagi örin. Yaşil — yuqori, qizil — past.</p></div></div><div class="card tw"><table class="rs tt"><thead><tr><th>Tuman</th>'+labs.map(function(b){return '<th class="n">'+esc(b.fan)+'<br>'+b.sinf+'-sinf</th>'}).join('')+'</tr></thead><tbody>';
- arr.slice().sort(function(a,b){return a.mpos-b.mpos}).forEach(function(t){h+='<tr class="'+(t.q?'q':'')+'"><td class="nm">'+esc(t.name)+'</td>'+labs.map(function(b){var x=t.fr.filter(function(y){return y.b===b})[0];return x?'<td class="n" style="background:'+cc((x.pos-1)/Math.max(x.of-1,1))+'!important">'+f1(x.avg)+' <small>('+x.pos+')</small></td>':'<td class="n">—</td>'}).join('')+'</tr>'});
- var row='<tr class="q"><td class="nm">Viloyat örtaçasi</td>'+labs.map(function(b){return '<td class="n">'+f1(b.part.reduce(function(a,r){return a+r[5]},0)/b.n)+'</td>'}).join('')+'</tr>';
- return h+row+'</tbody></table></div>'}
+ var labs=ttLabs();if(!labs.length||!arr.some(function(t){return t.q}))return '';
+ if(!labs.some(function(b){return b.fan+'|'+b.sinf===S.lab}))S.lab=labs[0].fan+'|'+labs[0].sinf;
+ var h='<div class="hd"><div><h2><i class="fa-solid fa-chart-column"></i> Fanlar böyiça: Qöşköpir va boşqa tumanlar</h2><p>Fan va sinfni tanlang — tumanlarning örtaça bali grafikda körinadi.</p></div></div>'+
+  '<div class="card ch"><select id="labsel" aria-label="Fan va sinf">'+labs.map(function(b){var k=b.fan+'|'+b.sinf;return '<option value="'+esc(k)+'"'+(k===S.lab?' selected':'')+'>'+esc(b.fan)+' · '+b.sinf+'-sinf</option>'}).join('')+'</select><div id="chart">'+ttChart(arr)+'</div></div>';
+ h+='<details class="card mx2" id="mx2"'+(S.mx?' open':'')+'><summary><i class="fa-solid fa-table"></i> Barça fanlar böyiça töliq jadval</summary><p>Örtaça ball va qavs içida tumanlar orasidagi örin. Yaşil — yuqori, qizil — past. Jadvalni yonga suring.</p><div class="mx2-s"><table><thead><tr><th>Tuman (şahar)</th>'+labs.map(function(b){return '<th>'+esc(b.fan)+'<br>'+b.sinf+'-sinf</th>'}).join('')+'</tr></thead><tbody>';
+ arr.slice().sort(function(a,b){return a.mpos-b.mpos}).forEach(function(t){h+='<tr class="'+(t.q?'q':'')+'"><th>'+esc(t.name)+'</th>'+labs.map(function(b){var x=t.fr.filter(function(y){return y.b===b})[0];return x?'<td style="background:'+cc((x.pos-1)/Math.max(x.of-1,1))+'">'+f1(x.avg)+' <small>('+x.pos+')</small></td>':'<td>—</td>'}).join('')+'</tr>'});
+ h+='<tr class="q"><th>Viloyat örtaçasi</th>'+labs.map(function(b){return '<td>'+f1(b.part.reduce(function(a,r){return a+r[5]},0)/b.n)+'</td>'}).join('')+'</tr>';
+ return h+'</tbody></table></div></details>'}
+function bindTT(){
+ var items=[].slice.call(document.querySelectorAll('.rl-pos .rl-it')),all=$('rlall');
+ function allLabel(){if(all){var o=items.every(function(e){return e.classList.contains('open')});all.setAttribute('data-o',o?'1':'');all.innerHTML=o?'<i class="fa-solid fa-angles-up"></i> Hammasini yopiş':'<i class="fa-solid fa-angles-down"></i> Hammasini oçiş'}}
+ items.forEach(function(it){var top=it.querySelector('.rl-top');function tg(){var o=it.classList.toggle('open');S.open[it.getAttribute('data-t')]=o;top.setAttribute('aria-expanded',o);allLabel()}top.onclick=tg;top.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}});
+ if(all)all.onclick=function(){var o=!all.getAttribute('data-o');S.allOpen=o;S.open={};items.forEach(function(it){it.classList.toggle('open',o);it.querySelector('.rl-top').setAttribute('aria-expanded',o)});allLabel()};
+ allLabel();
+ var ls=$('labsel');if(ls)ls.onchange=function(){S.lab=ls.value;$('chart').innerHTML=ttChart(TT())};
+ var mx=$('mx2');if(mx)mx.ontoggle=function(){S.mx=mx.open};
+ var m=$('oumore');if(m){var lab=function(){m.innerHTML=S.allStud?'<i class="fa-solid fa-angle-up"></i> Qisqartiriş':'<i class="fa-solid fa-angle-down"></i> Barçasini körsatiş ('+m.getAttribute('data-n')+')'};lab();m.onclick=function(){S.allStud=!S.allStud;$('ou').classList.toggle('all',S.allStud);lab();if(!S.allStud)$('ou').scrollIntoView({block:'start'})}}
+}
 function ttView(){
  var arr=TT();
- var h='<div class="tth"><i class="fa-solid fa-scale-balanced"></i><div><h2>Taqqoslaş va tumanlar reytingi</h2><p>Qöşköpir tumani viloyat bosqiçida boşqa tumanlar (şaharlar) bilan solistirilmoqda. Barça eʼlon qilingan natijalar böyiça, '+R.length+' ta fan-sinf.</p></div></div>';
+ var h='<div class="tth"><i class="fa-solid fa-scale-balanced"></i><div><h2>Taqqoslaş va tumanlar reytingi</h2><p>Qöşköpir tumani viloyat bosqiçida boşqa tumanlar (şaharlar) bilan soliştirilmoqda. Barça eʼlon qilingan natijalar böyiça, '+R.length+' ta fan-sinf.</p></div></div>';
  h+=qcards(arr);
  h+='<div class="seg" id="seg"><button data-m="pos" class="'+(S.m==='pos'?'on':'')+'"><i class="fa-solid fa-ranking-star"></i> Umumiy reyting</button><button data-m="med" class="'+(S.m==='med'?'on':'')+'"><i class="fa-solid fa-medal"></i> Sovrinli örinlar</button><button data-m="avg" class="'+(S.m==='avg'?'on':'')+'"><i class="fa-solid fa-chart-line"></i> Örtaça ball</button></div>';
  h+=ttTable(arr,S.m);
@@ -1140,6 +1267,7 @@ function draw(){
  var r1=$('qflt-rst');if(r1)r1.onclick=function(){S.qm='';S.qf='';S.qs='';S.d='';draw()};
  var r2=$('qflt-rst-empty');if(r2)r2.onclick=function(){S.qm='';S.qf='';S.qs='';S.d='';draw()};
  var on=$('only');if(on)on.onclick=function(){S.only=!S.only;draw()};
+ bindTT();
  $('note').innerHTML=S.v==='tt'?'★ — Qöşköpir tumani. Reyting eʼlon qilingan natijalar böyiça hisoblangan va yangi natijalar qöşilganda yangilanadi.':S.v==='fs'&&S.fan?'Reyting jami ball böyiça hisoblangan (teng ballarda örin bir xil). Rasmiy «Egallagan örni» ustuni qarorda töldirilganda yangilanadi. ★ — Qöşköpir tumani öquvçisi.':'★ — Qöşköpir tumani öquvçisi. Yangi natijalar eʼlon qilinganda sahifa yangilanib boradi.'}
 [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){S.v=b.getAttribute('data-v');[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x===b)});draw()}});
 fetch('hududiy-rasmlar.json?v='+Date.now()).then(function(r){return r.json()}).then(function(p){PH=p;if(D&&S.v==='sv')draw()}).catch(function(){});
