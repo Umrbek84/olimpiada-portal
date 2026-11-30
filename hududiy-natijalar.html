@@ -892,6 +892,14 @@ table.tt{min-width:640px}.rs.tt td small{color:var(--mut);font-size:.82rem}.bar{
  .ttc b{grid-column:1;font-size:1.6rem;margin:0;white-space:nowrap}
  .ttc span{grid-column:2;font-size:.8rem}
 }
+/* Sovrin tartibi */
+.msub{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.msub span{font-weight:700;color:var(--navy);font-size:.9rem}
+.msub button{border:1.5px solid #cbd5e1;background:#fff;color:var(--navy);font-weight:700;border-radius:999px;padding:8px 16px;font-size:.88rem;cursor:pointer}
+.msub button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.rl-rk.tie{font-size:.68rem;letter-spacing:-.02em;white-space:nowrap}
+.rl-tie{margin:2px 0 0;font-size:.84rem;color:var(--mut)}
+@media(max-width:700px){.msub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.msub span{grid-column:1/-1}.msub button{padding:8px 4px;font-size:.76rem;line-height:1.25}.rl-rk.tie{font-size:.64rem}}
 </style>
 </head><body>
 <header class="top"><div class="top-in">
@@ -916,7 +924,7 @@ table.tt{min-width:640px}.rs.tt td small{color:var(--mut);font-size:.82rem}.bar{
 (function(){
 var FANS=['Matematika','Fizika','Kimyo','Biologiya','Informatika','Tarix','Geografiya','Ona tili','Rus tili','Ingliz tili','Huquq','Nemis tili','Fransuz tili','Özbek tili'];
 var MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
-var D=null,R=[],S={v:'fs',fan:null,sinf:null,q:'',only:false,m:'pos',d:'',qm:'',qf:'',qs:'',open:{},allOpen:null,allStud:false,lab:'',mx:false};
+var D=null,R=[],S={v:'fs',fan:null,sinf:null,q:'',only:false,m:'pos',d:'',qm:'',qf:'',qs:'',open:{},allOpen:null,allStud:false,lab:'',mx:false,ms:'ball'};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function f1(x){if(x==null)return '—';var s=(Math.round(x*10)/10).toString().replace('.',',');return s}
@@ -1153,15 +1161,18 @@ function TT(){
   var prev=null,rk=0;list.forEach(function(x,i){if(x.avg!==prev){rk=i+1;prev=x.avg}get(x.n).fr.push({b:b,avg:x.avg,pos:rk,of:list.length,pct:top?x.avg/top*100:0,cnt:x.cnt})})});
  var arr=Object.keys(T).map(function(k){var t=T[k];t.mpos=t.fr.length?t.fr.reduce(function(a,x){return a+x.pos},0)/t.fr.length:99;t.mpct=t.fr.length?t.fr.reduce(function(a,x){return a+x.pct},0)/t.fr.length:0;t.tm=t.med[0]+t.med[1]+t.med[2];return t});
  return arr}
+function pts(t){return 3*t.med[0]+2*t.med[1]+t.med[2]}
+function medKey(t,ms){var v=t.med.slice();if(ms==='ball')v.unshift(pts(t));else if(ms==='soni')v.unshift(t.tm);return v.map(function(x){return ('00000'+(10000-x)).slice(-5)}).join('')}
 function qcards(arr){
  var q=arr.filter(function(t){return t.q})[0];if(!q)return '';
- var A=rankBy(arr,function(t){return Math.round(t.mpos*1000)}),B=rankBy(arr,function(t){return [-t.med[0],-t.med[1],-t.med[2]].map(function(v){return ('000'+(v+100)).slice(-3)}).join('')}),C=rankBy(arr,function(t){return -Math.round(t.mpct*1000)});
+ var A=rankBy(arr,function(t){return Math.round(t.mpos*1000)}),C=rankBy(arr,function(t){return -Math.round(t.mpct*1000)});
  function rk(L){for(var i=0;i<L.length;i++)if(L[i].t===q)return L[i].rk;return 0}
+ function mr(ms){return rk(rankBy(arr,function(t){return medKey(t,ms)}))}
  var N=arr.length;
  function card(ic,cl,lab,big,txt){return '<div class="ttc '+cl+'"><i class="fa-solid '+ic+'"></i><small>'+lab+'</small><b>'+big+'</b><span>'+txt+'</span></div>'}
  var best=q.fr.slice().sort(function(a,b){return a.pos/a.of-b.pos/b.of})[0],worst=q.fr.slice().sort(function(a,b){return b.pos/b.of-a.pos/a.of})[0];
  var h='<div class="ttg">'+card('fa-trophy','g1','Umumiy örin',ordn(rk(A)),N+' ta tuman va şahar içida. Fanlardagi örinlarimiz örtaçasi — '+f1(q.mpos)+'.')+
-  card('fa-medal','g2','Sovrinlar (1–3-örin)',q.tm+' ta','🥇 '+q.med[0]+' · 🥈 '+q.med[1]+' · 🥉 '+q.med[2]+'<br>Sovrinlar reytingida '+rk(B)+'-örin.')+
+  card('fa-medal','g2','Sovrinlar (1–3-örin)',q.tm+' ta','🥇 '+q.med[0]+' · 🥈 '+q.med[1]+' · 🥉 '+q.med[2]+' = '+pts(q)+' ball<br>Örnimiz: ball böyiça '+mr('ball')+'-örin, soni böyiça '+mr('soni')+'-örin, 1-örinlar böyiça '+mr('oltin')+'-örin.')+
   card('fa-chart-line','g3','Ball körsatkiçi',pc(q.mpct),'Örtaça balimiz eng yuqori ballning şunça qismiga teng. '+N+' tadan '+rk(C)+'-örin.')+'</div>';
  if(best)h+='<div class="tti"><span class="ok"><i class="fa-solid fa-arrow-trend-up"></i> Eng kuçli natija: <b>'+esc(best.b.fan)+' '+best.b.sinf+'-sinf</b> — tumanlar orasida '+best.pos+'-örin</span><span class="bad"><i class="fa-solid fa-arrow-trend-down"></i> Eʼtibor kerak: <b>'+esc(worst.b.fan)+' '+worst.b.sinf+'-sinf</b> — '+worst.pos+'-örin</span></div>';
  return h}
@@ -1174,21 +1185,25 @@ function ttSubs(t){
  return names.map(function(f){return '<div class="rl-s"><span><i class="fa-solid '+(FIC[f]||'fa-book-open')+'"></i> '+esc(f)+'</span><div>'+by[f].map(function(x){return '<em title="'+esc(f+' '+x.b.sinf+'-sinf: '+x.pos+'-örin / '+x.of)+'" style="background:'+cc((x.pos-1)/Math.max(x.of-1,1))+'"><small>'+x.b.sinf+'-sinf</small><b>'+x.pos+'<u>-örin</u></b></em>'}).join('')+'</div></div>'}).join('')}
 function ttTable(arr,mode){
  var L;
- if(mode==='med')L=rankBy(arr,function(t){return [-t.med[0],-t.med[1],-t.med[2]].map(function(v){return ('000'+(v+100)).slice(-3)}).join('')});
+ if(mode==='med')L=rankBy(arr,function(t){return medKey(t,S.ms)});
  else if(mode==='avg')L=rankBy(arr,function(t){return -Math.round(t.mpct*1000)});
  else L=rankBy(arr,function(t){return Math.round(t.mpos*1000)});
  var h='<div class="rl rl-'+mode+'">';
  if(mode==='pos')h+='<div class="rl-bar"><span>Tuman nomini bossangiz, fanlar oçiladi.</span><button type="button" id="rlall"></button></div>';
+ var cnt={},tie='';L.forEach(function(o){cnt[o.rk]=(cnt[o.rk]||0)+1});
+ function rkl(r){return cnt[r]>1?r+'–'+(r+cnt[r]-1):r}
+ L.forEach(function(o){if(cnt[o.rk]>1&&!tie)tie=rkl(o.rk)});
  L.forEach(function(o){var t=o.t,op=mode==='pos'&&ttOpen(t);
-  var val=mode==='med'?'<b>'+t.tm+'</b><small>jami sovrin</small>':mode==='avg'?'<b>'+pc(t.mpct)+'</b><small>körsatkiç</small>':'<b>'+f1(t.mpos)+'</b><small>örtaça örin</small>';
+  var val=mode==='med'?(S.ms==='ball'?'<b>'+pts(t)+'</b><small>ball</small>':S.ms==='soni'?'<b>'+t.tm+'</b><small>jami sovrin</small>':'<b>'+t.med[0]+'</b><small>1-örin</small>'):mode==='avg'?'<b>'+pc(t.mpct)+'</b><small>körsatkiç</small>':'<b>'+f1(t.mpos)+'</b><small>örtaça örin</small>';
   h+='<div class="rl-it'+(t.q?' q':'')+(op?' open':'')+'" data-t="'+esc(t.name)+'"><div class="rl-top"'+(mode==='pos'?' role="button" tabindex="0" aria-expanded="'+op+'"':'')+'>'+
-   '<span class="rl-rk'+(o.rk<=3?' r'+o.rk:'')+'">'+o.rk+'</span>'+
+   '<span class="rl-rk'+(o.rk<=3?' r'+o.rk:'')+(cnt[o.rk]>1?' tie':'')+'">'+rkl(o.rk)+'</span>'+
    '<div class="rl-nm"><b>'+esc(t.name)+(t.q?' <i class="fa-solid fa-star"></i>':'')+'</b><small>'+ttPart(t)+'</small></div>'+
    (mode==='med'?'<div class="rl-md"><span class="a">🥇 <b>'+t.med[0]+'</b></span><span class="b">🥈 <b>'+t.med[1]+'</b></span><span class="c">🥉 <b>'+t.med[2]+'</b></span></div>':'')+
    (mode==='avg'?'<div class="rl-gr"><i style="width:'+Math.min(100,t.mpct)+'%"></i></div>':'')+
    '<div class="rl-val">'+val+'</div>'+
    (mode==='pos'?'<i class="fa-solid fa-chevron-down rl-ch"></i>':'')+
    '</div>'+(mode==='pos'?'<div class="rl-subs">'+ttSubs(t)+'</div>':'')+'</div>'});
+ if(tie)h+='<p class="rl-tie"><b>«'+tie+'»</b> kabi belgi — natijasi teng tumanlar şu örinlarni bölişgan.</p>';
  return h+'</div>'}
 function ttStud(arr){
  var q=arr.filter(function(t){return t.q})[0];if(!q)return '';
@@ -1250,7 +1265,12 @@ function bindTT(){
 }
 function ttHint(arr,m){
  var q=arr.filter(function(t){return t.q})[0],h='<div class="hint"><b class="t"><i class="fa-solid fa-circle-info"></i> Qanday hisoblanadi?</b>';
- if(m==='med')return h+'<div>Har bir fan va sinfda 1–3-örinni egallagan öquvçilar sanaladi.</div><div>Tartib: avval 1-örinlar soni, teng bölsa 2-örinlar, keyin 3-örinlar soni böyiça.</div></div>';
+ if(m==='med'){
+  var sw='<div class="msub" id="msub"><span>Tartiblaş:</span>'+[['ball','Ball böyiça'],['soni','Soni böyiça'],['oltin','1-örinlar böyiça']].map(function(x){return '<button type="button" data-ms="'+x[0]+'" class="'+(S.ms===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
+  var t=S.ms==='ball'?'<div>Har bir sovringa ball beriladi: <b>1-örin — 3 ball, 2-örin — 2 ball, 3-örin — 1 ball</b>. Ballar qöşiladi.</div>'+(q?'<div class="ex">Qöşköpir: '+q.med[0]+' × 3 + '+q.med[1]+' × 2 + '+q.med[2]+' × 1 = <b>'+pts(q)+' ball</b></div>':'')+'<div>Ball teng bölsa — 1-örinlar, keyin 2-örinlar soni böyiça.</div>':
+   S.ms==='soni'?'<div>1–3-örinlarning <b>umumiy soni</b> böyiça (örin darajasi farqsiz).</div><div>Soni teng bölsa — 1-örinlar, keyin 2-örinlar soni böyiça.</div>':
+   '<div>Avval <b>1-örinlar soni</b>, teng bölsa 2-örinlar, keyin 3-örinlar soni böyiça (olimpiada medallari tartibi). Jami son köp bölsa ham, 1-örini köp tuman yuqorida turadi.</div>';
+  return sw+h+t+'</div>'}
  if(m==='avg')return h+'<div>Har bir fan va sinfda tumanning örtaça bali eng yuqori ball bilan soliştiriladi (foizda), söng fanlar böyiça örtaçasi olinadi.</div><div>Masalan, örtaça ball 30, eng yuqori ball 60 bölsa — 50%. Foiz qança katta bölsa, şunça yaxşi.</div></div>';
  h+='<ol><li>Har bir fan va sinfda tumanlar örtaça ball böyiça 1, 2, 3… örinlarga tiziladi.</li><li>Şu örinlar qöşilib, fan-sinflar soniga bölinadi — bu <b>örtaça örin</b>. Raqam qança <b>kiçik</b> bölsa, şunça yaxşi.</li></ol>';
  if(q&&q.fr.length){var sum=q.fr.reduce(function(a,x){return a+x.pos},0);h+='<div class="ex">Qöşköpir: '+q.fr.length+' ta fan-sinfdagi örinlar yiğindisi '+sum+'. '+sum+' : '+q.fr.length+' = <b>'+f1(q.mpos)+'</b></div>'}
@@ -1295,6 +1315,7 @@ function svView(){
 function draw(){
  $('view').innerHTML=S.v==='fs'?fsView():S.v==='tt'?ttView():S.v==='sv'?svView():qqView();
  [].forEach.call(document.querySelectorAll('#seg button'),function(b){b.onclick=function(){S.m=b.getAttribute('data-m');draw()}});
+ [].forEach.call(document.querySelectorAll('#msub button'),function(b){b.onclick=function(){S.ms=b.getAttribute('data-ms');draw()}});
  [].forEach.call(document.querySelectorAll('.cell:not(.no)'),function(b){b.onclick=function(){S.fan=b.getAttribute('data-f');S.sinf=+b.getAttribute('data-s');S.q='';S.only=false;try{history.replaceState(null,'','#'+encodeURIComponent(S.fan)+'/'+S.sinf)}catch(e){}draw();var h=document.querySelector('.hd');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}});
  var qi=$('q');if(qi)qi.oninput=function(){S.q=qi.value;var pos=qi.selectionStart;draw();var n=$('q');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
  var ms=$('msel');if(ms)ms.onchange=function(){S.qm=ms.value;draw()};
