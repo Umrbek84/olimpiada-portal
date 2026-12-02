@@ -13,18 +13,25 @@
 }
 
 * {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body, button, input, select, textarea, table, th, td {
-  font-family: 'Times New Roman', Times, serif !important;
-  font-family: 'Times New Roman', Times, serif !important;
+  font-family: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   background-color: var(--light-bg);
   color: var(--text);
   line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6, .portal-title, .panel-title {
+  font-family: 'Manrope', 'Lexend', sans-serif !important;
+}
+
+[class*="fa-"], [class*="fa-"]::before, [class*="fa-"]::after {
+  font-family: var(--fa-style-family, "Font Awesome 6 Free"), "Font Awesome 6 Brands" !important;
 }
 
 .container {
@@ -74,6 +81,84 @@ body, button, input, select, textarea, table, th, td {
 }
 
 .top-nav .nav-menu a:hover, .top-nav .nav-menu a.active {
+  background: #f1f5f9;
+  color: var(--primary);
+}
+
+/* Sayt Yuqori Paneli (.site-header - diplom.html va yoriqnoma.html) */
+.site-header {
+  background: linear-gradient(135deg, #0b132b 0%, #162447 100%);
+  color: #ffffff;
+  padding: 16px 0 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+}
+
+.site-header .header-container.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.site-header .brand-link {
+  color: #ffffff !important;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-header .brand-icon {
+  font-size: 24px;
+  color: #fbbf24;
+  background: rgba(255, 255, 255, 0.12);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.site-header .portal-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff !important;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.site-header .portal-subtitle {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin: 2px 0 0;
+}
+
+.site-header .top-nav {
+  margin-bottom: 0;
+  padding: 10px 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+}
+
+.site-header .top-nav .nav-item {
+  text-decoration: none;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s;
+}
+
+.site-header .top-nav .nav-item:hover {
   background: #f1f5f9;
   color: var(--primary);
 }
@@ -1014,7 +1099,7 @@ body, button, input, select, textarea, table, th, td {
   box-shadow: 0 0 18px rgba(242, 177, 52, 0.35);
 }
 .f-name {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Manrope', 'Lexend', sans-serif;
   font-size: 24px;
   font-weight: 700;
   color: #fff;
@@ -1027,7 +1112,7 @@ body, button, input, select, textarea, table, th, td {
   margin-top: 2px;
 }
 .f-slogan {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Lexend', sans-serif;
   font-style: italic;
   font-size: 14px;
   color: #cfd6e6;
@@ -1040,7 +1125,7 @@ body, button, input, select, textarea, table, th, td {
   line-height: 1.6;
 }
 .site-footer h5 {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Manrope', 'Lexend', sans-serif;
   font-size: 16px;
   color: #fff;
   margin-bottom: 14px;
@@ -1057,7 +1142,7 @@ body, button, input, select, textarea, table, th, td {
   gap: 9px;
   color: #fff;
   text-decoration: none;
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Lexend', sans-serif;
   font-weight: 700;
   font-size: 14px;
   border: 1px solid #38425e;
