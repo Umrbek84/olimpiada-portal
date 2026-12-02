@@ -72,13 +72,13 @@ const IXTIROCHILIK_CONFIG = {
 
   // 3-ILOVA: Hakamlar hayʼatining tarkibi (7 nafar)
   judges: [
-    { id: 1, name: "Abdullayev Rustam Alişeroviç", role: "Informatika fani öqituvçisi", pin: "2001" },
-    { id: 2, name: "Karimov Sardor Baxtiyoroviç", role: "Fizika fani öqituvçisi", pin: "2002" },
-    { id: 3, name: "Yöldoşeva Nilufar Ikromovna", role: "Biologiya fani öqituvçisi", pin: "2003" },
-    { id: 4, name: "Rahimov Jasur Erkinoviç", role: "Kimyo fani öqituvçisi", pin: "2004" },
-    { id: 5, name: "Qodirov Elyor Farhodoviç", role: "IT sohasi mutaxassisi", pin: "2005" },
-    { id: 6, name: "Sobirov Otabek Uluğbekoviç", role: "Ekologiya va qişloq xöjaligi mutaxassisi", pin: "2006" },
-    { id: 7, name: "Mansurov Bekzod Şuhratoviç", role: "Innovatsion işlanmalar mutaxassisi", pin: "2007" }
+    { id: 1, name: "Qarriyeva Maʼmura Boltabayevna", role: "Kimyo fani öqituvçisi (4-IDUM)", pin: "2001" },
+    { id: 2, name: "Toşmatova Guljon Karimboyevna", role: "Matematika fani öqituvçisi (4-IDUM)", pin: "2002" },
+    { id: 3, name: "Ibragimov Alişer Zokirjonoviç", role: "Informatika va AT fani öqituvçisi (4-IDUM)", pin: "2003" },
+    { id: 4, name: "Qurbonov Kamoliddin Uktamoviç", role: "Biologiya fani öqituvçisi (37-maktab)", pin: "2004" },
+    { id: 5, name: "Allazarova Rözikajon Kenjaboyevna", role: "Fizika fani öqituvçisi (18-maktab)", pin: "2005" },
+    { id: 6, name: "Axmedova Zulxumor Komilovna", role: "Texnologiya fani öqituvçisi (4-IDUM)", pin: "2006" },
+    { id: 7, name: "Şomuratov Dilrux Dilşod öğli", role: "Informatika va AT fani öqituvçisi (5-maktab)", pin: "2007" }
   ],
 
   // 2-ILOVA: Taşkiliy qömita tarkibi
