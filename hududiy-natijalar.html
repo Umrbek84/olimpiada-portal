@@ -1089,7 +1089,7 @@ function tdy(){return new Date(Date.now()+5*36e5).toISOString().slice(0,10)}
 function sd(s){var a=s.split('-');return (+a[2])+'-'+MON[a[1]-1]}
 function qqView(){
  var allQ=qAll();
- allQ.forEach(function(o){if(o.r[6])return;var c=0,m=0;allQ.forEach(function(p){if(p.b===o.b&&!p.r[6]){m++;if(p.r[5]>o.r[5])c++}});o.tr=c+1;o.tn=m});
+ allQ.forEach(function(o){if(o.r[6])return;var c=0,m=0;allQ.forEach(function(p){if(p.b===o.b&&!p.r[6]){m++;if(p.r[5]>o.r[5])c++}});o.tr=(o.r[7]>0?o.r[7]:c+1);o.tn=m});
  if(!allQ.length)return '<div class="card empty" style="margin-top:16px">Hali Qöşköpir öquvçilari natijalari yöq.</div>';
 
  var schools=[], fans=[], sinfs=[], days=[];
@@ -1300,7 +1300,7 @@ function svView(){
  var t=tdy();
  h+='<div class="svg">';
  W.forEach(function(x,ix){var r=x.r,b=x.b,p=pfind(r[1]),u=(b.ust&&b.ust[r[1]])||(p&&p.u?p.u:'—'),bl=String(r[5]).replace('.',',');
-  var tr=1,tn=0;b.part.forEach(function(o){if(isQ(o)){tn++;if(o[5]>r[5])tr++}});
+  var tr=1,tn=0;b.part.forEach(function(o){if(isQ(o)){tn++;if(o[5]>r[5])tr++}});if(r[7]>0)tr=r[7];
   h+='<div class="svc r'+r.rk+'">'+
    '<div class="svc-t"><span class="svc-no">№ '+(ix+1)+'</span><span class="mdl m'+r.rk+'"><i class="fa-solid fa-medal"></i> '+r.rk+'-örin</span><span class="svc-bl"><b>'+bl+'</b><small>ball</small></span></div>'+
    '<div class="svc-fan"><i class="fa-solid '+(FIC[b.fan]||'fa-book-open')+'"></i> '+esc(b.fan)+' · '+b.sinf+'-sinf</div>'+
