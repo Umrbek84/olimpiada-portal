@@ -1156,7 +1156,7 @@ function TT(){
  function get(n){return T[n]||(T[n]={name:n,q:/Qöşköpir/i.test(n),part:0,total:0,abs:0,out:0,med:[0,0,0],fr:[]})}
  R.forEach(function(b){b.part.concat(b.np).forEach(function(r){var g=get(r[2]);g.total++;if(r[6]){if(r[6]==='Çetlatildi')g.out++;else g.abs++}});
   if(!b.n)return;var by={};
-  b.part.forEach(function(r){var t=get(r[2]);t.part++;(by[r[2]]=by[r[2]]||[]).push(r[5]);if(r.rk<=3)t.med[r.rk-1]++});
+  b.part.forEach(function(r){var t=get(r[2]);t.part++;(by[r[2]]=by[r[2]]||[]).push(r[5]);if(r.rk<=3&&b.holat!=='Test natijasi')t.med[r.rk-1]++});
   var top=b.part[0][5],list=Object.keys(by).map(function(k){var v=by[k];return {n:k,avg:v.reduce(function(a,c){return a+c},0)/v.length,cnt:v.length}});
   list.sort(function(a,c){return c.avg-a.avg});
   var prev=null,rk=0;list.forEach(function(x,i){if(x.avg!==prev){rk=i+1;prev=x.avg}get(x.n).fr.push({b:b,avg:x.avg,pos:rk,of:list.length,pct:top?x.avg/top*100:0,cnt:x.cnt})})});
@@ -1211,7 +1211,7 @@ function ttStud(arr){
  var rows=[],SC={};
  R.forEach(function(b){if(!b.n)return;var avg=b.part.reduce(function(a,r){return a+r[5]},0)/b.n,top=b.part[0][5];
   b.part.forEach(function(r){if(!isQ(r))return;var below=b.part.filter(function(x){return x[5]<r[5]}).length,pct=below/b.n*100;
-   rows.push({b:b,r:r,pct:pct,below:below,d:r[5]-avg,lead:top?r[5]/top*100:0});var s=SC[sch2(r)]||(SC[sch2(r)]={n:0,p:0,best:999,win:0});s.n++;if(r.rk<=3)s.win++;s.p+=pct;s.best=Math.min(s.best,r.rk)});
+   rows.push({b:b,r:r,pct:pct,below:below,d:r[5]-avg,lead:top?r[5]/top*100:0});var s=SC[sch2(r)]||(SC[sch2(r)]={n:0,p:0,best:999,win:0});s.n++;if(r.rk<=3&&b.holat!=='Test natijasi')s.win++;s.p+=pct;s.best=Math.min(s.best,r.rk)});
   b.np.forEach(function(r){if(isQ(r))rows.push({b:b,r:r,np:true})})});
  rows.sort(function(a,b){return (!!a.np)-(!!b.np)||(b.pct||0)-(a.pct||0)});
  var LIM=12;
@@ -1291,7 +1291,7 @@ function pkey(n){n=n.toLowerCase().replace(/[ʼ'ʻ’]/g,'').replace(/ö/g,'o').
 function near(a,b){if(!a||!b||a.length!==b.length)return false;var d=0;for(var i=0;i<a.length;i++)if(a[i]!==b[i])d++;return d<=1}
 function pfind(n){var k=pkey(n);if(PH[k])return PH[k];var s=k.split(' '),c=Object.keys(PH).filter(function(x){var y=x.split(' ');return y[0]===s[0]&&near(y[1],s[1])});return c.length===1?PH[c[0]]:null}
 function svView(){
- var W=[];R.forEach(function(b){b.part.forEach(function(r){if(isQ(r)&&r.rk<=3)W.push({b:b,r:r})})});
+ var W=[];R.forEach(function(b){if(b.holat==='Test natijasi')return;b.part.forEach(function(r){if(isQ(r)&&r.rk<=3)W.push({b:b,r:r})})});
  W.sort(function(a,c){return a.r.rk-c.r.rk||a.b.fan.localeCompare(c.b.fan)||a.b.sinf-c.b.sinf});
  var cn=[0,0,0];W.forEach(function(x){cn[x.r.rk-1]++});
  var h='<div class="tth"><i class="fa-solid fa-trophy"></i><div><h2>Qöşköpir sovrindorlari</h2><p>Viloyat bosqiçida 1–3-örinlarni egallagan öquvçilarimiz. Röyxat yangi natijalar qöşilganda özi yangilanadi.<br><b>Tumanda</b> — Qöşköpirlik qatnaşçilar içidagi örin, <b>Viloyatda</b> — barça qatnaşçilar içidagi örin.</p></div></div>';
