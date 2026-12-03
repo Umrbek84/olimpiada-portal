@@ -785,7 +785,35 @@
       return { count, total, isFull: count === 5, hasAny: count > 0 };
     }
 
+    // Maksimaldan oşgan (yoki manfiy) ballni qizil qilib ogohlantiradi
+    const SCORE_MAX = { c1: 10, c2: 25, c3: 25, c4: 20, c5: 20 };
+    function checkLimits(projId) {
+      const bad = [];
+      Object.keys(SCORE_MAX).forEach((k, i) => {
+        const el = document.getElementById(`${k}_${projId}`);
+        if (!el) return;
+        const max = SCORE_MAX[k];
+        const wrong = el.value !== "" && (Number(el.value) > max || Number(el.value) < 0);
+        el.style.setProperty("border", wrong ? "3px solid #dc2626" : "", "important");
+        el.style.setProperty("background", wrong ? "#fee2e2" : "", "important");
+        el.style.setProperty("color", wrong ? "#dc2626" : "", "important");
+        let msg = document.getElementById(`warn_${el.id}`);
+        if (wrong) {
+          if (!msg) {
+            msg = document.createElement("div");
+            msg.id = `warn_${el.id}`;
+            msg.style.cssText = "color:#dc2626;font-weight:700;margin-top:8px;width:100%";
+            el.parentElement.after(msg);
+          }
+          msg.textContent = `⚠️ Ball oşib ketdi yoki xato! 0 dan ${max} gaça kiriting.`;
+          bad.push(`${i + 1}-mezon: ${el.value} (köpi bilan ${max})`);
+        } else if (msg) msg.remove();
+      });
+      return bad;
+    }
+
     function handleInputChange(projId) {
+      checkLimits(projId);
       const p = appData.projects.find(x => x.id === projId);
       if (!p) return;
 
@@ -851,7 +879,7 @@
       const lim = { c1: 10, c2: 25, c3: 25, c4: 20, c5: 20 };
       const out = {};
       for (const k in c) {
-        out[k] = c[k] !== "" ? Math.min(lim[k], Math.max(0, Number(c[k]))) : null;
+        out[k] = c[k] !== "" ? Number(c[k]) : null;
       }
       return out;
     }
@@ -884,6 +912,15 @@
     async function saveOne(projId) {
       if (!currentJudge) return;
       const p = appData.projects.find(x => x.id === projId);
+      const bad = checkLimits(projId);
+      if (bad.length) {
+        openCenterAlert({
+          title: "Ball xato kiritildi!",
+          desc: `Saqlanmadi. Qizil katakni tuzating:\n${bad.join("\n")}`,
+          type: "danger"
+        });
+        return;
+      }
       const ev = readEval(p);
       if (!ev) { 
         openCenterAlert({
