@@ -687,11 +687,11 @@ async function fetchLiveScoresFromGoogleSheets() {
             const total = (Number(ev.c1) || 0) + (Number(ev.c2) || 0) + (Number(ev.c3) || 0) + (Number(ev.c4) || 0) + (Number(ev.c5) || 0);
             if (total > 0) {
               cleanProj[jId] = {
-                c1: ev.c1 === null || ev.c1 === undefined || ev.c1 === "" ? null : Number(ev.c1),
-                c2: ev.c2 === null || ev.c2 === undefined || ev.c2 === "" ? null : Number(ev.c2),
-                c3: ev.c3 === null || ev.c3 === undefined || ev.c3 === "" ? null : Number(ev.c3),
-                c4: ev.c4 === null || ev.c4 === undefined || ev.c4 === "" ? null : Number(ev.c4),
-                c5: ev.c5 === null || ev.c5 === undefined || ev.c5 === "" ? null : Number(ev.c5)
+                c1: ev.c1 === null || ev.c1 === undefined || ev.c1 === "" ? (json.v >= 2 ? null : 0) : Number(ev.c1),
+                c2: ev.c2 === null || ev.c2 === undefined || ev.c2 === "" ? (json.v >= 2 ? null : 0) : Number(ev.c2),
+                c3: ev.c3 === null || ev.c3 === undefined || ev.c3 === "" ? (json.v >= 2 ? null : 0) : Number(ev.c3),
+                c4: ev.c4 === null || ev.c4 === undefined || ev.c4 === "" ? (json.v >= 2 ? null : 0) : Number(ev.c4),
+                c5: ev.c5 === null || ev.c5 === undefined || ev.c5 === "" ? (json.v >= 2 ? null : 0) : Number(ev.c5)
               };
             }
           }
@@ -716,7 +716,11 @@ async function verifyAdminPin(enteredPin) {
     const url = getGoogleSheetsApiUrl();
     const res = await fetch(`${url}?action=verify_admin_pin&pin=${encodeURIComponent(cleanPin)}&_t=${Date.now()}`, { cache: "no-store" });
     const json = await res.json();
-    return !!(json && json.valid === true);
+    if (json && typeof json.valid === "boolean") return json.valid;
+    // Eski Apps Script: ADMIN qatori verify_pin orqali tekşiriladi
+    const res2 = await fetch(`${url}?action=verify_pin&pin=${encodeURIComponent(cleanPin)}&_t=${Date.now()}`, { cache: "no-store" });
+    const j2 = await res2.json();
+    return !!(j2 && j2.valid && j2.judge && (j2.judge.id === null || String(j2.judge.role).toLowerCase().includes("admin")));
   } catch (err) {
     return false;
   }

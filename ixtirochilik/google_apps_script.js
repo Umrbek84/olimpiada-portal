@@ -1,132 +1,102 @@
 /**
- * "Ixtirochilikka qadam" tanlovi - Google Sheets Jonli Backend Tizimi (Yangilangan)
- * Google Spreadsheet: "Ixtirochilikka qadam - Tuman bosqichi (2026)"
- * ID: 1JwODktbH7i_jEPqeLLtHSgzf_ZiW0wGgih6WjFOjFUw
+ * "Ixtiroçilikka qadam" tanlovi - Google Sheets backend (v2, himoyalangan)
+ * PIN kodlar faqat "Hakamlar" varağida (D ustun) saqlanadi, kodda yözilmaydi.
  */
+var LIMITS = [10, 25, 25, 20, 20];
+
+function findByPin(pin) {
+  pin = String(pin || "").trim();
+  if (!pin) return null;
+  var rows = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Hakamlar").getDataRange().getValues();
+  for (var r = 1; r < rows.length; r++) {
+    if (String(rows[r][3]).trim() === pin) {
+      var admin = String(rows[r][0]).trim().toUpperCase() === "ADMIN";
+      return { admin: admin, id: admin ? null : Number(rows[r][0]), role: String(rows[r][1]),
+               name: String(rows[r][2]) || String(rows[r][1]) };
+    }
+  }
+  return null;
+}
 
 function doGet(e) {
-  var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : "get_data";
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var p = (e && e.parameter) || {};
+  var action = p.action || "get_data";
 
-  // 1. Hakam PIN-kodini tekshirish (Kabinetga kirish uchun)
   if (action === "verify_pin") {
-    var pin = e.parameter.pin;
-    var hakamSheet = ss.getSheetByName("Hakamlar");
-    var hakamData = hakamSheet.getDataRange().getValues();
-    
-    for (var r = 1; r < hakamData.length; r++) {
-      if (String(hakamData[r][0]).toUpperCase() === "ADMIN") continue;
-      if (String(hakamData[r][3]).trim() === String(pin).trim()) {
-        return jsonResponse({
-          valid: true,
-          judge: {
-            id: Number(hakamData[r][0]),
-            role: String(hakamData[r][1]),
-            name: String(hakamData[r][2]) || String(hakamData[r][1])
-          }
-        });
-      }
-    }
-    return jsonResponse({ valid: false, message: "PIN-kod topilmadi" });
+    var j = findByPin(p.pin);
+    return j ? jsonResponse({ valid: true, judge: { id: j.id, role: j.role, name: j.name } })
+             : jsonResponse({ valid: false, message: "PIN-kod topilmadi" });
   }
 
-  // 2. Mas'ul (Admin) PIN-kodini tekshirish (Baholangan loyiha qulfini ochish uchun)
   if (action === "verify_admin_pin") {
-    var adminPin = e.parameter.pin;
-    var hakamSheet = ss.getSheetByName("Hakamlar");
-    var hakamData = hakamSheet.getDataRange().getValues();
-    var realAdminPin = "7788";
-
-    for (var r = 1; r < hakamData.length; r++) {
-      if (String(hakamData[r][0]).toUpperCase() === "ADMIN") {
-        realAdminPin = String(hakamData[r][3]).trim();
-        break;
-      }
-    }
-
-    if (String(adminPin).trim() === String(realAdminPin).trim()) {
-      return jsonResponse({ valid: true, message: "Admin ruxsati tasdiqlandi" });
-    }
-    return jsonResponse({ valid: false, message: "Admin PIN-kodi noto‘g‘ri" });
+    var a = findByPin(p.pin);
+    return jsonResponse({ valid: !!(a && a.admin) });
   }
 
-  // 3. Barcha baholarni olish (Svod uchun)
   if (action === "get_data") {
-    var baholarSheet = ss.getSheetByName("Baholar");
-    var baholarData = baholarSheet.getDataRange().getValues();
-    
+    var data = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Baholar").getDataRange().getValues();
     var evaluations = {};
-    for (var i = 1; i < baholarData.length; i++) {
-      var pId = Number(baholarData[i][0]);
-      var jId = Number(baholarData[i][2]);
-      var c1 = baholarData[i][3];
-      var c2 = baholarData[i][4];
-      var c3 = baholarData[i][5];
-      var c4 = baholarData[i][6];
-      var c5 = baholarData[i][7];
-      var tot = baholarData[i][8];
-
+    for (var i = 1; i < data.length; i++) {
+      var pId = Number(data[i][0]), jId = Number(data[i][2]);
+      var c = data[i].slice(3, 8);
       if (!evaluations[pId]) evaluations[pId] = {};
-      
-      if (c1 !== "" || c2 !== "" || c3 !== "" || c4 !== "" || c5 !== "") {
-        evaluations[pId][jId] = {
-          c1: c1 !== "" ? Number(c1) : null,
-          c2: c2 !== "" ? Number(c2) : null,
-          c3: c3 !== "" ? Number(c3) : null,
-          c4: c4 !== "" ? Number(c4) : null,
-          c5: c5 !== "" ? Number(c5) : null,
-          total: tot !== "" ? Number(tot) : 0
-        };
+      if (c.some(function (v) { return v !== ""; })) {
+        var ev = { total: 0 };
+        c.forEach(function (v, k) {
+          ev["c" + (k + 1)] = v === "" ? null : Number(v);
+          ev.total += Number(v) || 0;
+        });
+        evaluations[pId][jId] = ev;
       }
     }
-
-    return jsonResponse({
-      status: "success",
-      evaluations: evaluations,
-      updatedAt: new Date().toISOString()
-    });
+    return jsonResponse({ status: "success", v: 2, evaluations: evaluations, updatedAt: new Date().toISOString() });
   }
 
   return jsonResponse({ status: "unknown_action" });
 }
 
 function doPost(e) {
+  var lock = LockService.getScriptLock();
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var postData = JSON.parse(e.postData.contents);
-    var action = postData.action || "save_score";
+    lock.waitLock(20000);
+    var d = JSON.parse(e.postData.contents);
+    var pId = Number(d.projectId), jId = Number(d.judgeId), sc = d.scores || {};
 
-    if (action === "save_score") {
-      var baholarSheet = ss.getSheetByName("Baholar");
-      var baholarData = baholarSheet.getDataRange().getValues();
+    var judge = findByPin(d.pin);
+    if (!judge || judge.admin || judge.id !== jId) return fail("PIN-kod mos emas");
 
-      var pId = Number(postData.projectId);
-      var jId = Number(postData.judgeId);
-      var sc = postData.scores || {};
-
-      for (var r = 1; r < baholarData.length; r++) {
-        if (Number(baholarData[r][0]) === pId && Number(baholarData[r][2]) === jId) {
-          baholarSheet.getRange(r + 1, 4, 1, 5).setValues([[
-            sc.c1 !== null && sc.c1 !== undefined && sc.c1 !== "" ? Number(sc.c1) : "",
-            sc.c2 !== null && sc.c2 !== undefined && sc.c2 !== "" ? Number(sc.c2) : "",
-            sc.c3 !== null && sc.c3 !== undefined && sc.c3 !== "" ? Number(sc.c3) : "",
-            sc.c4 !== null && sc.c4 !== undefined && sc.c4 !== "" ? Number(sc.c4) : "",
-            sc.c5 !== null && sc.c5 !== undefined && sc.c5 !== "" ? Number(sc.c5) : ""
-          ]]);
-          break;
-        }
-      }
-
-      return jsonResponse({ status: "success" });
+    var values = [];
+    for (var k = 0; k < 5; k++) {
+      var raw = sc["c" + (k + 1)];
+      var n = Number(raw);
+      if (raw === null || raw === undefined || raw === "" || !(n >= 0 && n <= LIMITS[k])) return fail("Ball xato");
+      values.push(n);
     }
 
-    return jsonResponse({ status: "error", message: "Noma'lum amaliyot" });
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Baholar");
+    var data = sheet.getDataRange().getValues();
+    for (var r = 1; r < data.length; r++) {
+      if (Number(data[r][0]) === pId && Number(data[r][2]) === jId) {
+        var filled = data[r].slice(3, 8).every(function (v) { return v !== ""; });
+        var admin = findByPin(d.adminPin);
+        if (filled && !(admin && admin.admin)) return fail("Baho qulflangan");
+        sheet.getRange(r + 1, 4, 1, 5).setValues([values]);
+        SpreadsheetApp.flush();
+        return jsonResponse({ status: "success" });
+      }
+    }
+    return fail("Qator topilmadi");
   } catch (err) {
-    return jsonResponse({ status: "error", message: err.toString() });
+    return fail(err.toString());
+  } finally {
+    lock.releaseLock();
   }
 }
 
+function fail(message) {
+  return jsonResponse({ status: "error", message: message });
+}
+
 function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
