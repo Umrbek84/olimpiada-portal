@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qaydnoma (örin egallaganlar) - "Ixtiroçilikka qadam"</title>
+<style>
+@page{size:A4 portrait;margin:12mm}
+*{box-sizing:border-box}
+body{margin:0;background:#e2e8f0;font-family:'Times New Roman',Times,serif;color:#000}
+.bar{max-width:210mm;margin:12px auto;padding:12px;background:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar button,.bar select,.bar a{font:15px 'Times New Roman',serif;padding:7px 12px}
+#status{width:100%;font-size:15px;color:#b45309}
+.wrap{overflow-x:auto}
+.sheet{background:#fff;width:210mm;margin:0 auto 20px;padding:12mm}
+h1{font-size:14pt;text-align:center;margin:0 0 14px}
+.line{display:flex;justify-content:space-between;margin:5px 0;font-size:12pt}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:10.5pt}
+th,td{border:1px solid #000;padding:4px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+.sign{margin-top:22px;font-size:12pt;break-inside:avoid}
+.sig{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0 24px}
+.sig span:first-child{flex:1;border-bottom:1px solid #000}
+@media print{body{background:#fff}.bar{display:none}.wrap{overflow:visible}.sheet{width:auto;margin:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <label>Hakamlar hayʼati raisi: <select id="chair"><option value="">— tanlang —</option></select></label>
+  <button id="print" disabled>Çop etiş / PDF</button>
+  <a href="bayonnoma.html">Orqaga</a>
+  <div id="status">Baholar yuklanmoqda...</div>
+</div>
+<div class="wrap"><div class="sheet">
+  <h1>“IXTIROÇILIKKA QADAM” TANLOVINING II TUMAN (ŞAHAR) BOSQIÇI<br>QAYDNOMASI</h1>
+  <div class="line"><span>Xorazm viloyati</span><span>Qöşköpir tumani</span></div>
+  <div class="line"><span>2026/2027-öquv yili</span><span>__-dekabr, 2026-yil</span></div>
+  <table>
+    <thead><tr><th>№</th><th>Loyiha nomi</th><th>Öquvçining F.I.O.</th><th>Hudud (viloyat) nomi</th><th>Tuman (şahar)</th><th>Taʼlim muassasasi</th><th>Töplagan ball</th><th>Egallagan örni</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="sign" id="sign"></div>
+</div></div>
+<script src="data.js?v=20261121_1210"></script>
+<script>
+const judges = IXTIROCHILIK_CONFIG.judges, projects = IXTIROCHILIK_CONFIG.projects;
+const $ = id => document.getElementById(id);
+let complete = false;
+judges.forEach(j => $("chair").add(new Option(j.name, j.id)));
+const sig = name => `<div class="sig"><span>${name}</span><span>/____________________/</span></div>`;
+function signatures() {
+  const c = judges.find(j => String(j.id) === $("chair").value);
+  const others = judges.filter(j => j !== c);
+  $("sign").innerHTML = "<b>Hakamlar hayʼati raisi:</b>" + sig(c ? c.name : "") +
+    "<div style='margin-top:14px'><b>Aʼzolar:</b></div>" +
+    (c ? others : others.slice(0, 6)).map(j => sig(j.name)).join("");
+  $("print").disabled = !(complete && c);
+}
+function rows(list) {
+  $("rows").innerHTML = [0, 1, 2].map(i => {
+    const p = list[i];
+    const v = p ? [p.projectName, p.members.map(m => m.name).join(", "), "Xorazm viloyati", "Qöşköpir tumani", p.school, p.finalAverage, p.rank] : ["", "", "", "", "", "", ""];
+    return "<tr>" + [i + 1, ...v].map(x => `<td>${x}</td>`).join("") + "</tr>";
+  }).join("");
+}
+$("chair").onchange = signatures;
+$("print").onclick = () => window.print();
+rows([]); signatures();
+async function load() {
+  const live = await fetchLiveScoresFromGoogleSheets();
+  if (live === null) { $("status").textContent = "Baholarni yuklab bölmadi. Sahifani qayta oçing."; return; }
+  projects.forEach(p => p.evaluations = live[p.id] || {});
+  const done = projects.reduce((n, p) => n + judges.filter(j => p.evaluations[j.id]).length, 0);
+  const total = projects.length * judges.length;
+  complete = done === total;
+  if (complete) {
+    rows(calculateIxtirochilikRanking(projects).slice(0, 3));
+    $("status").textContent = "Barça loyihalar baholandi. Raisni tanlab, çop eting.";
+  } else {
+    rows([]);
+    $("status").textContent = `Baholaş tugamagan: ${done} / ${total}. Natija barça hakamlar baholab bölgaç çiqadi.`;
+  }
+  signatures();
+}
+load(); setInterval(load, 30000);
+</script>
+</body>
+</html>
