@@ -72,13 +72,13 @@ const IXTIROCHILIK_CONFIG = {
 
   // 3-ILOVA: Hakamlar hayʼatining tarkibi (7 nafar)
   judges: [
-    { id: 1, name: "Qarriyeva Maʼmura Boltabayevna", role: "Kimyo fani öqituvçisi (4-IDUM)", pin: "2001" },
-    { id: 2, name: "Toşmatova Guljon Karimboyevna", role: "Matematika fani öqituvçisi (4-IDUM)", pin: "2002" },
-    { id: 3, name: "Ibragimov Alişer Zokirjonoviç", role: "Informatika va AT fani öqituvçisi (4-IDUM)", pin: "2003" },
-    { id: 4, name: "Qurbonov Kamoliddin Uktamoviç", role: "Biologiya fani öqituvçisi (37-maktab)", pin: "2004" },
-    { id: 5, name: "Allazarova Rözikajon Kenjaboyevna", role: "Fizika fani öqituvçisi (18-maktab)", pin: "2005" },
-    { id: 6, name: "Axmedova Zulxumor Komilovna", role: "Texnologiya fani öqituvçisi (4-IDUM)", pin: "2006" },
-    { id: 7, name: "Şomuratov Dilrux Dilşod öğli", role: "Informatika va AT fani öqituvçisi (5-maktab)", pin: "2007" }
+    { id: 1, name: "Qarriyeva Maʼmura Boltabayevna", role: "Kimyo fani öqituvçisi (4-IDUM)" },
+    { id: 2, name: "Toşmatova Guljon Karimboyevna", role: "Matematika fani öqituvçisi (4-IDUM)" },
+    { id: 3, name: "Ibragimov Alişer Zokirjonoviç", role: "Informatika va AT fani öqituvçisi (4-IDUM)" },
+    { id: 4, name: "Qurbonov Kamoliddin Uktamoviç", role: "Biologiya fani öqituvçisi (37-maktab)" },
+    { id: 5, name: "Allazarova Rözikajon Kenjaboyevna", role: "Fizika fani öqituvçisi (18-maktab)" },
+    { id: 6, name: "Axmedova Zulxumor Komilovna", role: "Texnologiya fani öqituvçisi (4-IDUM)" },
+    { id: 7, name: "Şomuratov Dilrux Dilşod öğli", role: "Informatika va AT fani öqituvçisi (5-maktab)" }
   ],
 
   // 2-ILOVA: Taşkiliy qömita tarkibi
@@ -478,6 +478,14 @@ function saveIxtirochilikData(data) {
   }
 }
 
+function isFullEvaluation(ev) {
+  return !!ev && ["c1", "c2", "c3", "c4", "c5"].every(k => ev[k] !== null && ev[k] !== undefined && ev[k] !== "");
+}
+
+function isProjectFullyRated(p) {
+  return [1, 2, 3, 4, 5, 6, 7].every(j => isFullEvaluation(p.evaluations && p.evaluations[j]));
+}
+
 // Nizom bo'yicha hisoblash va tenglikda ustunlik algoritmi (Tie-breaker)
 function calculateIxtirochilikRanking(projects) {
   const calculated = projects.map(proj => {
@@ -605,11 +613,14 @@ function calculateIxtirochilikRanking(projects) {
     return a.id - b.id;
   });
 
+  // Tavsiya faqat barça loyihani 7 hakam 5 mezon böyiça töliq baholagaç çiqadi
+  const allDone = projects.length > 0 && projects.every(p => isProjectFullyRated(p));
+
   // O'rinlarni belgilash (1-, 2-, 3-o'rinlar viloyatga tavsiya etiladi)
   calculated.forEach((proj, idx) => {
     if (proj.finalAverage !== "") {
       proj.rank = idx + 1;
-      proj.recommendedToRegion = (idx < 3); // 1-, 2-, 3-o'rinlar viloyat bosqichiga yo'llanma oladi
+      proj.recommendedToRegion = allDone && idx < 3; // 1-, 2-, 3-o'rinlar viloyat bosqichiga yo'llanma oladi
     } else {
       proj.rank = "-";
       proj.recommendedToRegion = false;
@@ -631,7 +642,7 @@ function setGoogleSheetsApiUrl(url) {
   localStorage.setItem("ixtirochilik_sheets_api_url", url ? url.trim() : "");
 }
 
-async function syncScoreToGoogleSheets(projectId, judgeId, scores) {
+async function syncScoreToGoogleSheets(projectId, judgeId, scores, auth) {
   const url = getGoogleSheetsApiUrl();
   if (!url) return { ok: false, localOnly: true };
 
@@ -644,7 +655,9 @@ async function syncScoreToGoogleSheets(projectId, judgeId, scores) {
         action: "save_score",
         projectId: projectId,
         judgeId: judgeId,
-        scores: scores
+        scores: scores,
+        pin: (auth && auth.pin) || "",
+        adminPin: (auth && auth.adminPin) || ""
       })
     });
     return { ok: true };
@@ -674,11 +687,11 @@ async function fetchLiveScoresFromGoogleSheets() {
             const total = (Number(ev.c1) || 0) + (Number(ev.c2) || 0) + (Number(ev.c3) || 0) + (Number(ev.c4) || 0) + (Number(ev.c5) || 0);
             if (total > 0) {
               cleanProj[jId] = {
-                c1: Number(ev.c1) || 0,
-                c2: Number(ev.c2) || 0,
-                c3: Number(ev.c3) || 0,
-                c4: Number(ev.c4) || 0,
-                c5: Number(ev.c5) || 0
+                c1: ev.c1 === null || ev.c1 === undefined || ev.c1 === "" ? null : Number(ev.c1),
+                c2: ev.c2 === null || ev.c2 === undefined || ev.c2 === "" ? null : Number(ev.c2),
+                c3: ev.c3 === null || ev.c3 === undefined || ev.c3 === "" ? null : Number(ev.c3),
+                c4: ev.c4 === null || ev.c4 === undefined || ev.c4 === "" ? null : Number(ev.c4),
+                c5: ev.c5 === null || ev.c5 === undefined || ev.c5 === "" ? null : Number(ev.c5)
               };
             }
           }
@@ -697,50 +710,14 @@ async function fetchLiveScoresFromGoogleSheets() {
 
 // Mas'ul (Admin) PIN-kodini tekshirish (Google Sheet'dagi ADMIN qatoridan jonli tekshiradi)
 async function verifyAdminPin(enteredPin) {
-  if (!enteredPin) return false;
-  const cleanPin = String(enteredPin).trim();
-  const url = getGoogleSheetsApiUrl();
-
-  if (url) {
-    let sheetResponded = false;
-    const sep = url.includes("?") ? "&" : "?";
-
-    // 1-urinish: verify_admin_pin amaliyoti
-    try {
-      const res = await fetch(`${url}${sep}action=verify_admin_pin&pin=${encodeURIComponent(cleanPin)}&_t=${Date.now()}`, { cache: "no-store" });
-      const json = await res.json();
-      if (json && typeof json.valid === "boolean") {
-        sheetResponded = true;
-        if (json.valid) return true;
-      }
-    } catch (err) {
-      // Davom etamiz
-    }
-
-    // 2-urinish: verify_pin orqali (Hakamlar sheetidagi ADMIN qatori)
-    try {
-      const res2 = await fetch(`${url}${sep}action=verify_pin&pin=${encodeURIComponent(cleanPin)}&_t=${Date.now()}`, { cache: "no-store" });
-      const json2 = await res2.json();
-      if (json2 && typeof json2.valid === "boolean") {
-        sheetResponded = true;
-        if (json2.valid && json2.judge) {
-          const role = String(json2.judge.role || "");
-          const name = String(json2.judge.name || "");
-          if (role.toLowerCase().includes("admin") || name.toLowerCase().includes("mamatov") || json2.judge.id === null) {
-            return true;
-          }
-        }
-      }
-    } catch (err2) {
-      // Davom etamiz
-    }
-
-    // Agar Google Sheet javob bergan bo'lsa va PIN mos kelmasa — qat'iy rad etamiz!
-    if (sheetResponded) {
-      return false;
-    }
+  const cleanPin = String(enteredPin || "").trim();
+  if (!cleanPin) return false;
+  try {
+    const url = getGoogleSheetsApiUrl();
+    const res = await fetch(`${url}?action=verify_admin_pin&pin=${encodeURIComponent(cleanPin)}&_t=${Date.now()}`, { cache: "no-store" });
+    const json = await res.json();
+    return !!(json && json.valid === true);
+  } catch (err) {
+    return false;
   }
-
-  // Faqat internet/Sheet umuman ulanmagan holatda zaxira tekshiruv
-  return cleanPin === "7788";
 }

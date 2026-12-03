@@ -143,10 +143,11 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261121_1210"></script>
+  <script src="data.js?v=20261203_2110"></script>
   <script>
     let appData = loadIxtirochilikData();
     let currentJudge = null;
+    let adminPins = {};
     let unlockedProjects = {}; // Mas'ul PIN orqali vaqtincha ochilgan loyihalar
     let cabinetFilter = "ALL"; // ALL, UNRATED, RATED
 
@@ -346,28 +347,11 @@
         }
       }
 
-      // 2. Mahalliy zaxira tekshiruv
+      // PIN faqat server (Google Sheet) orqali tekşiriladi
       btn.innerHTML = origText;
-      if (pin === "7788") {
-        openCenterAlert({
-          title: "Diqqat! Admin PIN-kod",
-          desc: "Ushbu PIN-kod Tuman koordinatori (Admin) uchun ajratilgan bo‘lib, baholangan loyihalar qulfini ochish uchun xizmat qiladi.\n\nHakamlar hay'ati a'zolari o‘zlariga berilgan 4 xonali shaxsiy PIN-kodi bilan kirishlari shart.",
-          type: "warning"
-        });
-        document.getElementById("pinInput").value = "";
-        return;
-      }
-
-      const j = appData.judges.find(item => item.pin === pin);
-      if (j) {
-        currentJudge = j;
-        showWelcome(j);
-        return;
-      }
-
       openCenterAlert({
-        title: "Noto‘g‘ri PIN-kod!",
-        desc: "Kiritilgan PIN-kod bo‘yicha hakam topilmadi. Iltimos, PIN-kodni qaytadan tekshirib ko‘ring.",
+        title: "Kirib bölmadi",
+        desc: "PIN-kod notöğri yoki internet yöq. Tekşirib, qayta urinib köring.",
         type: "danger"
       });
       document.getElementById("pinInput").value = "";
@@ -892,6 +876,7 @@
           const isValid = await verifyAdminPin(adminPin.trim());
           if (isValid) {
             unlockedProjects[projId] = true;
+            adminPins[projId] = adminPin.trim();
             renderEvaluationCards();
             openCenterAlert({
               title: "Qulf ochildi!",
@@ -933,13 +918,10 @@
 
       const filledCount = Object.values(ev).filter(v => v !== null).length;
       if (filledCount < 5) {
-        openCenterConfirm({
-          title: "Barcha mezonlar to‘ldirilmadi!",
-          desc: `Diqqat! 5 ta mezondan faqat ${filledCount} tasi to‘ldirildi (${5 - filledCount} ta mezon bo‘sh qoldi).\n\nLoyiha to‘liq baholanmagan holatda saqlansinmi?`,
-          type: "warning",
-          confirmText: "Ha, saqlansin",
-          cancelText: "To‘ldirishda davom etish",
-          onConfirm: () => performSave(projId, ev)
+        openCenterAlert({
+          title: "Barça mezonlar töldirilmadi!",
+          desc: `Saqlanmadi. Yana ${5 - filledCount} ta mezonga ball qöying (0 ham mumkin).`,
+          type: "warning"
         });
         return;
       }
@@ -947,33 +929,52 @@
       performSave(projId, ev);
     }
 
+    // Ball Google Sheetga haqiqatan yetganini qayta öqib tekşiradi
+    async function confirmSaved(projId, judgeId, ev) {
+      for (let i = 0; i < 4; i++) {
+        await new Promise(r => setTimeout(r, 1500));
+        const live = await fetchLiveScoresFromGoogleSheets();
+        const got = live && live[projId] && live[projId][judgeId];
+        if (got && ["c1", "c2", "c3", "c4", "c5"].every(k => got[k] === ev[k])) return true;
+      }
+      return false;
+    }
+
     async function performSave(projId, ev) {
       const p = appData.projects.find(x => x.id === projId);
       const saveBtn = document.getElementById(`saveBtn_${projId}`);
+      const oldLabel = saveBtn ? saveBtn.innerHTML : "";
       if (saveBtn) {
         saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saqlanmoqda...';
         saveBtn.disabled = true;
       }
 
+      await syncScoreToGoogleSheets(projId, currentJudge.id, ev,
+        { pin: currentJudge.pin, adminPin: adminPins[projId] || "" });
+
+      if (!(await confirmSaved(projId, currentJudge.id, ev))) {
+        if (saveBtn) {
+          saveBtn.innerHTML = oldLabel;
+          saveBtn.disabled = false;
+        }
+        openCenterAlert({
+          title: "SAQLANMADI!",
+          desc: `${projId}-loyiha bahosi jadvalga yetib bormadi. Internetni tekşirib, «Saqlaş» tugmasini qayta bosing. Sahifani yopmang.`,
+          type: "danger"
+        });
+        return;
+      }
+
       if (!p.evaluations) p.evaluations = {};
       p.evaluations[currentJudge.id] = ev;
       saveIxtirochilikData(appData);
-
-      // Saqlangach, darhol qulf rejimiga o'tkazish
       delete unlockedProjects[projId];
-
-      try {
-        await syncScoreToGoogleSheets(projId, currentJudge.id, ev);
-      } catch (e) {
-        console.warn("Sheetga yuborishda xatolik:", e);
-      }
-
+      delete adminPins[projId];
       renderEvaluationCards();
 
-      // Markaziy chiroyli xabarnoma (hech qanday browser alert yo'q!)
       openCenterAlert({
         title: "Muvaffaqiyatli saqlandi!",
-        desc: `${projId}-loyiha ("${p.projectName}") bahosi muvaffaqiyatli saqlandi va qulflandi!\n\nQayta o‘zgartirish faqat tuman koordinatori (Umrbek Mamatov) maxsus PIN-kodi orqali amalga oşiriladi.`,
+        desc: `${projId}-loyiha ("${p.projectName}") bahosi jadvalga yozildi va qulflandi!\n\nQayta özgartiriş faqat tuman koordinatori (Umrbek Mamatov) maxsus PIN-kodi orqali amalga oşiriladi.`,
         type: "success"
       });
     }
