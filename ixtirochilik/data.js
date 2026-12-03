@@ -75,7 +75,7 @@ const IXTIROCHILIK_CONFIG = {
     { id: 1, name: "Qarriyeva Maʼmura Boltabayevna", role: "Kimyo fani öqituvçisi (4-IDUM)" },
     { id: 2, name: "Toşmatova Guljon Karimboyevna", role: "Matematika fani öqituvçisi (4-IDUM)" },
     { id: 3, name: "Ibragimov Alişer Zokirjonoviç", role: "Informatika va AT fani öqituvçisi (4-IDUM)" },
-    { id: 4, name: "Qurbonov Kamoliddin Uktamoviç", role: "Biologiya fani öqituvçisi (37-maktab)" },
+    { id: 4, name: "Safarova Iqbol Ikrombayevna", role: "Biologiya fani öqituvçisi (4-IDUM)" },
     { id: 5, name: "Allazarova Rözikajon Kenjaboyevna", role: "Fizika fani öqituvçisi (18-maktab)" },
     { id: 6, name: "Axmedova Zulxumor Komilovna", role: "Texnologiya fani öqituvçisi (4-IDUM)" },
     { id: 7, name: "Şomuratov Dilrux Dilşod öğli", role: "Informatika va AT fani öqituvçisi (5-maktab)" }
