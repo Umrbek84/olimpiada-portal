@@ -1329,8 +1329,9 @@ function draw(){
  bindTT();
  $('note').innerHTML=S.v==='tt'?'★ — Qöşköpir tumani. Reyting eʼlon qilingan natijalar böyiça hisoblangan va yangi natijalar qöşilganda yangilanadi.':S.v==='fs'&&S.fan?'Reyting jami ball böyiça hisoblangan (teng ballarda örin bir xil). Rasmiy «Egallagan örni» ustuni qarorda töldirilganda yangilanadi. ★ — Qöşköpir tumani öquvçisi.':'★ — Qöşköpir tumani öquvçisi. Yangi natijalar eʼlon qilinganda sahifa yangilanib boradi.'}
 [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){S.v=b.getAttribute('data-v');[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x===b)});draw()}});
-fetch('hududiy-rasmlar.json?v='+Date.now()).then(function(r){return r.json()}).then(function(p){PH=p;if(D&&S.v==='sv')draw()}).catch(function(){});
-fetch('hududiy-natijalar.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D=j;prep();stats();
+function G(f){return fetch('https://umamatov.uz/'+f+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch(f+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})})}
+G('hududiy-rasmlar.json').then(function(p){PH=p;if(D&&S.v==='sv')draw()}).catch(function(){});
+G('hududiy-natijalar.json').then(function(j){D=j;prep();stats();
  var m=decodeURIComponent(location.hash.slice(1)).split('/');if(m[0]==='sovrindorlar'){S.v='sv';[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x.getAttribute('data-v')==='sv')})}if(m[0]==='taqqoslas'){S.v='tt';[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x.getAttribute('data-v')==='tt')})}if(m.length===2&&find(m[0],+m[1])){S.fan=m[0];S.sinf=+m[1]}
  else if(R.length){S.fan=R[R.length-1].fan;S.sinf=R[R.length-1].sinf}
  draw()}).catch(function(){$('view').innerHTML='<div class="card empty" style="margin-top:16px">Maʼlumotni yuklab bölmadi. Sahifani yangilang.</div>'});
