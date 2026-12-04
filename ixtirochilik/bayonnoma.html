@@ -19,6 +19,12 @@
       align-items: center;
       box-shadow: 0 2px 4px rgba(0,0,0,0.06);
     }
+    .meta-line { display: flex; justify-content: space-between; font-size: 11pt; margin: 4px 0; }
+    .official-document, .official-document * { font-family: 'Times New Roman', Tinos, serif !important; }
+    .official-table.general td:nth-child(7) { white-space: nowrap; }
+    @media print { #um-portal-back { display: none !important; } }
+    .official-table.general th.v { vertical-align: middle; padding: 4px 2px; }
+    .official-table.general th.v div { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0 auto; line-height: 1.15; }
   </style>
 </head>
 <body style="background: #e2e8f0;">
@@ -43,37 +49,41 @@
   <!-- Rasmiy A4 Landshaft Hujjat -->
   <div class="official-document">
     <div class="doc-header">
-      <h2>QÖŞKÖPIR TUMAN TAʼLIM BÖLIMI</h2>
-      <h3>Umumiy örta taʼlim muassasalari öquvçilari örtasidagi “Ixtiroçilikka qadam” tanlovining ikkinçi (tuman) bosqiçi yakuniy baholaş</h3>
-      <h2>QAYDNOMASI (BAYONNOMA)</h2>
+      <h2>“IXTIROÇILIKKA QADAM” TANLOVINING II TUMAN (ŞAHAR) BOSQIÇI<br>QAYDNOMASI</h2>
+      <div class="meta-line"><span>Xorazm viloyati</span><span>Qöşköpir tumani</span></div>
+      <div class="meta-line"><strong>2026/2027-öquv yili</strong><strong>__-dekabr 2026-yil</strong></div>
       <p id="docDateMeta">Ötkazilgan sanasi: 2026-yil 4-5-dekabr | Ötkaziliş joyi: Qöşköpir tumani, 4-AFÇÖM</p>
+      <p class="no-print" id="liveStatus" style="color:#b45309;"></p>
     </div>
 
-    <!-- Svod Jadvali -->
-    <table class="official-table">
+    <!-- Umumiy qaydnoma jadvali -->
+    <div style="overflow-x:auto;">
+    <table class="official-table general">
       <thead>
         <tr>
-          <th style="width: 30px;">T/r</th>
-          <th style="width: 140px;">Taʼlim muassasasi</th>
-          <th>Loyiha nomi</th>
-          <th style="width: 110px;">Yönaliş</th>
-          <th style="width: 150px;">Loyiha mualliflari<br><small>(F.I.Ş.)</small></th>
-          <th style="width: 48px;">1-H<br><small>(IT)</small></th>
-          <th style="width: 48px;">2-H<br><small>(Fizika)</small></th>
-          <th style="width: 48px;">3-H<br><small>(Bio)</small></th>
-          <th style="width: 48px;">4-H<br><small>(Kimyo)</small></th>
-          <th style="width: 48px;">5-H<br><small>(IT soha)</small></th>
-          <th style="width: 48px;">6-H<br><small>(Eko/Qişloq)</small></th>
-          <th style="width: 48px;">7-H<br><small>(Innov)</small></th>
-          <th style="width: 65px;">Örtaça<br>ball</th>
-          <th style="width: 55px;">Örni</th>
-          <th style="width: 100px;">Qaror / Tavsiya</th>
+          <th rowspan="2">№</th>
+          <th rowspan="2">Loyiha nomi</th>
+          <th rowspan="2">Öquvçining F.I.O.</th>
+          <th rowspan="2">Hudud nomi</th>
+          <th rowspan="2">Tuman (şahar) nomi</th>
+          <th colspan="7">Loyihaga qöyilgan talablar böyiça baholaş mezonlari</th>
+          <th rowspan="2" class="v"><div>Jami ball</div></th>
+        </tr>
+        <tr>
+          <th class="v"><div>Maktab raqami</div></th>
+          <th class="v"><div>Sinfi</div></th>
+          <th class="v"><div>Loyihaning tanlov<br>yönalişlariga mos<br>tayyorlanganligi<br>(10 ball)</div></th>
+          <th class="v"><div>Loyiha taqdimoti<br>(25 ball)</div></th>
+          <th class="v"><div>Loyihaning texnik<br>jihatdan sifatli va puxta<br>yoritilganligi<br>(25 ball)</div></th>
+          <th class="v"><div>Loyihaning<br>innovatsionligi va ijodiy<br>yondaşuvi<br>(20 ball)</div></th>
+          <th class="v"><div>Loyihani amalga<br>oşirişda kutilayotgan<br>natijalar<br>(20 ball)</div></th>
         </tr>
       </thead>
       <tbody id="tableBodyOfficial">
         <!-- JS orqali to'ldiriladi -->
       </tbody>
     </table>
+    </div>
 
     <!-- Qaror qismi -->
     <div style="margin-top: 15px; font-size: 10pt; line-height: 1.4;">
@@ -135,35 +145,35 @@
       const tbody = document.getElementById("tableBodyOfficial");
       tbody.innerHTML = "";
 
+      const num = v => v === "" || v === null || v === undefined ? "" : Number(Number(v).toFixed(2));
+
       ranked.forEach((p, idx) => {
         const tr = document.createElement("tr");
-
-        // 7 ta hakam ballari (0 yoki yo'q bo'lsa bo'sh - jadval standartlari)
-        let judgeCols = "";
-        for (let j = 0; j < 7; j++) {
-          const score = p.judgeTotalScores[j];
-          const val = (score === null || score === 0 || score === undefined) ? "" : score;
-          judgeCols += `<td class="center bold">${val}</td>`;
-        }
-
-        const authors = p.members.map(m => m.name).join("<br>");
-        const decision = p.recommendedToRegion 
-          ? "<strong style='color:#166534;'>Viloyatga tavsiya</strong>" 
-          : "Iştirokçi";
+        const rated = p.finalAverage !== "" && Number(p.finalAverage) > 0;
+        const school = /^\d+-son/.test(p.school) ? parseInt(p.school, 10) : p.school;
+        const grades = p.members.map(m => m.grade || "").join("<br>");
+        const criteria = ["c1", "c2", "c3", "c4", "c5"]
+          .map(k => `<td class="center">${rated ? num(p.criteriaAverages[k]) : ""}</td>`).join("");
 
         tr.innerHTML = `
-          <td class="center bold">${idx + 1}</td>
-          <td>${p.school}</td>
-          <td class="bold">${p.projectName}</td>
-          <td>${p.direction}</td>
-          <td style="font-size: 9pt;">${authors}</td>
-          ${judgeCols}
-          <td class="center bold" style="font-size: 10.5pt;">${p.finalAverage || ""}</td>
-          <td class="center bold">${p.rank || ""}</td>
-          <td class="center" style="font-size: 8.5pt;">${decision}</td>
+          <td class="center">${idx + 1}</td>
+          <td>${p.projectName}</td>
+          <td>${p.members.map(m => m.name).join("<br>")}</td>
+          <td class="center">Xorazm viloyati</td>
+          <td class="center">Qöşköpir tumani</td>
+          <td class="center">${school}</td>
+          <td class="center">${grades}</td>
+          ${criteria}
+          <td class="center bold">${rated ? num(p.finalAverage) : ""}</td>
         `;
         tbody.appendChild(tr);
       });
+
+      const total = currentData.projects.length * 7;
+      const done = currentData.projects.reduce((n, p) =>
+        n + [1, 2, 3, 4, 5, 6, 7].filter(j => isFullEvaluation(p.evaluations && p.evaluations[j])).length, 0);
+      document.getElementById("liveStatus").textContent =
+        done === total ? "Barça loyihalar baholandi." : `Baholaş davom etmoqda: ${done} / ${total}. Natijalar vaqtinçalik.`;
     }
 
     renderBayonnomaTable();
@@ -185,6 +195,7 @@
       }
     }
     syncLiveBayonnoma();
+    setInterval(syncLiveBayonnoma, 30000);
   </script>
 
 <!-- Asosiy portal (umamatov.uz) ga qaytish tugmasi -->
