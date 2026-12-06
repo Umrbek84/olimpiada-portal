@@ -110,12 +110,11 @@ function renderStu() {
     <select id="sf"><option value="">Barça fanlar</option>${fans.map(f=>`<option value="${esc(f)}" ${f===fFan?'selected':''}>${esc(f)}</option>`).join('')}</select>
     <select id="ss"><option value="">Barça holatlar</option><option value="part" ${fStatus==='part'?'selected':''}>Qatnaşganlar</option><option value="med" ${fStatus==='med'?'selected':''}>Sovrindorlar (1–3)</option><option value="np" ${fStatus==='np'?'selected':''}>Qatnaşmaganlar</option></select>
   </div>`;
-  h += `<table><thead><tr><th>T/r</th><th>F.I.Ş.</th><th>Maktab</th><th>Fan · sinf</th><th class="n">Tuman örni</th><th class="n">Tuman bali</th><th class="n">Viloyat bali</th><th class="n">Farq</th><th class="n">Viloyat örni</th><th class="n">Yuqori %</th><th>Ustoz</th></tr></thead><tbody>`;
+  h += `<table><thead><tr><th>T/r</th><th>F.I.Ş.</th><th>Maktab</th><th>Fan · sinf</th><th class="n">Tuman örni</th><th class="n">Tuman bali</th><th class="n">Viloyat bali</th><th class="n">Viloyat örni</th><th class="n">Yuqori %</th><th>Ustoz</th></tr></thead><tbody>`;
   rows.forEach(r => {
     const cls = r.np ? 'np' : (r.vr === 1 ? 'g1' : (r.vr <= 3 ? 'g3' : ''));
-    const df = r.df !== null ? `<span class="${r.df>=0?'pos':'neg'}">${r.df>0?'+':''}${r.df}</span>` : '—';
     const vr = r.np ? (r.rs || 'Qatnaşmadi') : (r.vr <= 3 ? `<span class="med m${r.vr}">${r.vr}-örin</span>` : `${r.vr} / ${r.vn}`);
-    h += `<tr class="${cls}"><td>${r.i}</td><td><b>${esc(r.n)}</b></td><td>${esc(r.m)}</td><td>${esc(r.f)} · ${r.s}</td><td class="n">${r.tp||'—'}</td><td class="n">${r.tb!==null?r.tb:'—'}</td><td class="n"><b>${r.vb!==null?r.vb:'—'}</b></td><td class="n">${df}</td><td class="n">${vr}</td><td class="n">${r.pct!==null?r.pct+'%':'—'}</td><td>${esc(r.u)}</td></tr>`;
+    h += `<tr class="${cls}"><td>${r.i}</td><td><b>${esc(r.n)}</b></td><td>${esc(r.m)}</td><td>${esc(r.f)} · ${r.s}</td><td class="n">${r.tp||'—'}</td><td class="n">${r.tb!==null?r.tb:'—'}</td><td class="n"><b>${r.vb!==null?r.vb:'—'}</b></td><td class="n">${vr}</td><td class="n">${r.pct!==null?r.pct+'%':'—'}</td><td>${esc(r.u)}</td></tr>`;
   });
   h += `</tbody></table></div>`;
   document.getElementById('view').innerHTML = h;
