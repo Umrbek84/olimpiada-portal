@@ -8,4 +8,5 @@
 fetch(B+'hududiy-natijalar.html?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
 t=t.split("fetch('hududiy-").join("fetch('"+B+"hududiy-");
 document.open();document.write(t);document.close()}).catch(function(){location.replace(B+'hududiy-natijalar')})})();
-</script></body></html>
+</script><script src="https://umamatov.uz/telegram.js" defer></script>
+</body></html>
