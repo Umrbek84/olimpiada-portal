@@ -1,13 +1,7 @@
 name: Daily Hududiy Olimpiada Telegram Bot (17:00 Tashkent)
 
 on:
-  schedule:
-    # 11:50 UTC = 16:50 Asia/Tashkent (+05:00)
-    # 12:05 UTC = 17:05 Asia/Tashkent (+05:00)
-    # 12:20 UTC = 17:20 Asia/Tashkent (+05:00)
-    - cron: '50 11 * * *'
-    - cron: '5 12 * * *'
-    - cron: '20 12 * * *'
+  # Hududiy bosqiç 2026-12-05 da tugadi: kunlik avtomatik işga tuşiş öçirildi (qölda işga tuşiriş mumkin).
   workflow_dispatch:
     inputs:
       target_date:

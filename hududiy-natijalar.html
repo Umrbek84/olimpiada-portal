@@ -7,6 +7,7 @@
 (function(){var B='https://umamatov.uz/';
 fetch(B+'hududiy-natijalar.html?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
 t=t.split("fetch('hududiy-").join("fetch('"+B+"hududiy-");
+t=t.split('src="tgorqaga.js"').join('src="'+B+'tgorqaga.js"');
 document.open();document.write(t);document.close()}).catch(function(){location.replace(B+'hududiy-natijalar')})})();
 </script><script src="https://umamatov.uz/telegram.js" defer></script>
 <script data-goatcounter="https://umamatov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
